@@ -87,5 +87,5 @@ Proje harici bir oyun motoru veya sunucu bağımlılığı olmadan saf web stand
 ### Kurulum, Yayınlama ve Skor Tablosu Güncelleme
 Herhangi bir derleme (build) adımı gerekmez:
 1. `index.html` dosyasını doğrudan modern bir tarayıcıda açabilir veya depoyu **GitHub Pages** üzerinden yayınlayabilirsiniz.
-2. Skor bildirimi butonunu kendi deponuza bağlamak için `index.html` içindeki `GITHUB_REPO_URL` sabitini kendi GitHub depo adresinizle güncelleyin.
+2. Skor bildirimi butonu `https://github.com/Lightning-S99/Super-Apple-Quest/issues/new` adresine bağlıdır; oyuncular tek tıkla otomatik doldurulmuş rekor bildirimi açabilir.
 3. GitHub Issue üzerinden gönderilen doğrulanmış yeni yüksek skorları `index.html` içindeki `LEADERBOARD_DATA` dizisine ekleyip commit atmanız yeterlidir.

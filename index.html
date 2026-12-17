@@ -897,8 +897,8 @@
     const H = 720;
     const TILE = 64;
 
-    // GitHub deponuzu açtığınızda kendi repo adresinizi buraya yazın:
-    const GITHUB_REPO_URL = 'https://github.com/Lightning-S99/Super-Apple-Quest.git';
+    // Resmi GitHub depo adresi (skor bildirimi Issue bağlantısı için):
+    const GITHUB_REPO_URL = 'https://github.com/Lightning-S99/Super-Apple-Quest';
 
     // GitHub Issue ile yüksek skor gönderen oyuncuları bu listeye ekleyebilirsiniz
     const LEADERBOARD_DATA = [
@@ -1787,7 +1787,8 @@
         const issueBody = encodeURIComponent(
           `### Oyuncu Bilgileri\n- **Takma Ad / İsim:** \n- **Zorluk Modu:** ${diffName}\n- **En Yüksek Skor:** ${hs}\n\n### Kanıt\n*(Lütfen oyun sonu ekran görüntünüzü bu alana sürükleyip bırakın)*`
         );
-        ghLink.href = `${GITHUB_REPO_URL}/issues/new?title=${issueTitle}&body=${issueBody}`;
+        const cleanRepoUrl = GITHUB_REPO_URL.replace(/\.git\/?$/i, '').replace(/\/+$/, '');
+        ghLink.href = `${cleanRepoUrl}/issues/new?title=${issueTitle}&body=${issueBody}`;
       }
     }
 
