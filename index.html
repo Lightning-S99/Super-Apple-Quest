@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'self';">
   <title>Super Apple Quest — Mustafa'nın iPear 18 Pro Macerası</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +32,8 @@
       -webkit-user-select: none;
     }
 
-    html, body {
+    html,
+    body {
       width: 100%;
       height: 100%;
       background: var(--bg-deep);
@@ -445,8 +448,13 @@
       border: 1px solid rgba(148, 163, 184, 0.2);
     }
 
-    .lore-box.likes { border-color: rgba(74, 222, 128, 0.5); }
-    .lore-box.hates { border-color: rgba(255, 71, 87, 0.5); }
+    .lore-box.likes {
+      border-color: rgba(74, 222, 128, 0.5);
+    }
+
+    .lore-box.hates {
+      border-color: rgba(255, 71, 87, 0.5);
+    }
 
     .lore-box h2 {
       font-family: var(--font-pixel);
@@ -454,8 +462,13 @@
       margin-bottom: 10px;
     }
 
-    .lore-box.likes h2 { color: var(--accent-green); }
-    .lore-box.hates h2 { color: var(--accent-red); }
+    .lore-box.likes h2 {
+      color: var(--accent-green);
+    }
+
+    .lore-box.hates h2 {
+      color: var(--accent-red);
+    }
 
     .lore-item {
       display: flex;
@@ -465,7 +478,9 @@
       border-bottom: 1px solid rgba(148, 163, 184, 0.12);
     }
 
-    .lore-item:last-child { border-bottom: none; }
+    .lore-item:last-child {
+      border-bottom: none;
+    }
 
     .lore-item img {
       width: 38px;
@@ -492,7 +507,8 @@
       font-size: 14px;
     }
 
-    .lb-table th, .lb-table td {
+    .lb-table th,
+    .lb-table td {
       text-align: left;
       padding: 9px 10px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.18);
@@ -566,14 +582,21 @@
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
     }
 
-    .touch-btn:active, .touch-btn.active {
+    .touch-btn:active,
+    .touch-btn.active {
       background: rgba(0, 168, 255, 0.8);
       border-color: #fff;
       transform: scale(0.94);
     }
 
-    #leftBtn { left: 22px; }
-    #rightBtn { left: 108px; }
+    #leftBtn {
+      left: 22px;
+    }
+
+    #rightBtn {
+      left: 108px;
+    }
+
     #jumpBtn {
       right: 24px;
       width: 82px;
@@ -581,6 +604,7 @@
       background: rgba(0, 140, 255, 0.52);
       border-color: rgba(130, 220, 255, 0.9);
     }
+
     #pauseBtnMobile {
       position: fixed;
       top: 14px;
@@ -593,15 +617,20 @@
     }
 
     @media (max-width: 720px) {
-      .difficulty-grid, .settings-bar, .lore-columns {
+
+      .difficulty-grid,
+      .settings-bar,
+      .lore-columns {
         grid-template-columns: 1fr;
       }
+
       .home-card {
         padding: 16px;
       }
     }
   </style>
 </head>
+
 <body>
   <div id="gameContainer">
     <canvas id="gameCanvas"></canvas>
@@ -636,7 +665,8 @@
                 <span class="diff-tag">Hikâye &amp; Keşif</span>
               </div>
               <p class="diff-desc">
-                Oyunu ve mekanikleri tanımak, ileri bölümleri görmek için ideal. Düşmanların sağlığı ve hasarı daha az, süre daha bol; karakter hasarı ve etraftaki ödül sayısı dengeli olarak daha azdır.
+                Oyunu ve mekanikleri tanımak, ileri bölümleri görmek için ideal. Düşmanların sağlığı ve hasarı daha az,
+                süre daha bol; karakter hasarı ve etraftaki ödül sayısı dengeli olarak daha azdır.
               </p>
             </button>
 
@@ -646,7 +676,8 @@
                 <span class="diff-tag">Yüksek Ödül &amp; Zorlu</span>
               </div>
               <p class="diff-desc">
-                Gerçek meydan okuma! Düşmanlar çok daha sert vurur ve süre daha kısıtlıdır; karşılığında tam hasar vurursun, haritada ekstra Pear ödülleri çıkar ve skor çarpanı 1.75x olur.
+                Gerçek meydan okuma! Düşmanlar çok daha sert vurur ve süre daha kısıtlıdır; karşılığında tam hasar
+                vurursun, haritada ekstra Pear ödülleri çıkar ve skor çarpanı 1.75x olur.
               </p>
             </button>
           </div>
@@ -685,7 +716,8 @@
         </div>
 
         <div class="controls-footer">
-          Hareket: <strong>A/D</strong> veya <strong>◀/▶</strong> &bull; Zıpla: <strong>Space / W / ▲</strong> &bull; Duraklat: <strong>P</strong> &bull; Ses: <strong>M</strong> &bull; Geçişler: <strong>Enter</strong>
+          Hareket: <strong>A/D</strong> veya <strong>◀/▶</strong> &bull; Zıpla: <strong>Space / W / ▲</strong> &bull;
+          Duraklat: <strong>P</strong> &bull; Ses: <strong>M</strong> &bull; Geçişler: <strong>Enter</strong>
         </div>
       </div>
     </section>
@@ -709,18 +741,26 @@
     </div>
     <div class="dialog-body">
       <p>
-        <strong>Amaç:</strong> Mustafa ile 5 arcade bölümü aş! Karşına çıkan <strong>Droid-Bot, Zamzun ve katlanan Z-Fuld</strong> düşmanlarının <strong>üstüne zıplayarak</strong> onları etkisiz hale getir.
+        <strong>Amaç:</strong> Mustafa ile 5 arcade bölümü aş! Karşına çıkan <strong>Droid-Bot, Zamzun ve katlanan
+          Z-Fuld</strong> düşmanlarının <strong>üstüne zıplayarak</strong> onları etkisiz hale getir.
       </p>
       <p>
-        Her bölümün sonunda kardeşi <strong>Yusuf</strong> seni bekliyor; onun yanına ulaştığında bölüm biter ve <strong>Enter</strong> tuşuna basarak sıradaki bölüme geçersiniz. <strong>5. Bölümün (Final)</strong> sonunda ise efsanevi <strong>iPear 18 Pro</strong> seni bekliyor!
+        Her bölümün sonunda kardeşi <strong>Yusuf</strong> seni bekliyor; onun yanına ulaştığında bölüm biter ve
+        <strong>Enter</strong> tuşuna basarak sıradaki bölüme geçersiniz. <strong>5. Bölümün (Final)</strong> sonunda
+        ise efsanevi <strong>iPear 18 Pro</strong> seni bekliyor!
       </p>
       <p style="color: #fca5a5;">
-        <strong>⏰ Süre &amp; Checkpoint Kuralı:</strong> Bölüm içinde düştüğünde veya canın bittiğinde, son geçtiğin <strong>Checkpoint</strong> bayrağından (yoksa bölüm başından) doğarsın ancak <strong>süre yenilenmez</strong> ve kaldığı saniyeden devam eder! Süre sıfırlanırsa <strong>oyun biter (Game Over)</strong>. Pear Watch toplayarak <strong>+12 saniye</strong> kazanabilirsin.
+        <strong>⏰ Süre &amp; Checkpoint Kuralı:</strong> Bölüm içinde düştüğünde veya canın bittiğinde, son geçtiğin
+        <strong>Checkpoint</strong> bayrağından (yoksa bölüm başından) doğarsın ancak <strong>süre yenilenmez</strong>
+        ve kaldığı saniyeden devam eder! Süre sıfırlanırsa <strong>oyun biter (Game Over)</strong>. Pear Watch
+        toplayarak <strong>+12 saniye</strong> kazanabilirsin.
       </p>
 
       <div class="key-grid">
-        <div class="key-card"><span>Sola / Sağa Hareket</span><span><kbd>A</kbd> <kbd>D</kbd> / <kbd>◀</kbd> <kbd>▶</kbd></span></div>
-        <div class="key-card"><span>Zıpla (Basılı Tut = Yüksek)</span><span><kbd>Space</kbd> / <kbd>W</kbd> / <kbd>▲</kbd></span></div>
+        <div class="key-card"><span>Sola / Sağa Hareket</span><span><kbd>A</kbd> <kbd>D</kbd> / <kbd>◀</kbd>
+            <kbd>▶</kbd></span></div>
+        <div class="key-card"><span>Zıpla (Basılı Tut = Yüksek)</span><span><kbd>Space</kbd> / <kbd>W</kbd> /
+            <kbd>▲</kbd></span></div>
         <div class="key-card"><span>Seviye Geçişi / Onay</span><kbd>Enter</kbd></div>
         <div class="key-card"><span>Duraklat / Devam</span><kbd>P</kbd></div>
         <div class="key-card"><span>Sesi Kapat / Aç</span><kbd>M</kbd></div>
@@ -758,7 +798,8 @@
           </div>
           <div class="lore-item">
             <img src="assets/sprites/burger.png" alt="Taç Burger">
-            <div><strong>Burger Boss Taç Burger</strong><small>+60 HP (Story +69 HP) büyük can tazelemesi sağlar.</small></div>
+            <div><strong>Burger Boss Taç Burger</strong><small>+60 HP (Story +69 HP) büyük can tazelemesi
+                sağlar.</small></div>
           </div>
           <div class="lore-item">
             <img src="assets/sprites/smartwatch.png" alt="Pear Watch">
@@ -790,7 +831,8 @@
           </div>
           <div class="lore-item">
             <img src="assets/sprites/yusuf.png" alt="Kardeşi Yusuf">
-            <div><strong>Not: Kardeşi Yusuf</strong><small>Düşman değil! Bölüm sonlarında Mustafa'yı bekler ve sonraki bölüme geçirir.</small></div>
+            <div><strong>Not: Kardeşi Yusuf</strong><small>Düşman değil! Bölüm sonlarında Mustafa'yı bekler ve sonraki
+                bölüme geçirir.</small></div>
           </div>
         </div>
       </div>
@@ -809,7 +851,8 @@
       <form method="dialog"><button type="submit" class="btn-pill">✕</button></form>
     </div>
     <div class="dialog-body">
-      <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(250,204,21,0.12); border:1px solid rgba(250,204,21,0.5); border-radius:10px; padding:10px 14px;">
+      <div
+        style="display:flex; justify-content:space-between; align-items:center; background:rgba(250,204,21,0.12); border:1px solid rgba(250,204,21,0.5); border-radius:10px; padding:10px 14px;">
         <span>Senin Bu Cihazdaki En Yüksek Skorun:</span>
         <strong id="lbPersonalBest" style="font-family:var(--font-pixel); font-size:24px; color:#fde047;">0</strong>
       </div>
@@ -828,7 +871,9 @@
 
       <div class="lb-share-box">
         <p style="font-size: 13px; color: #e2e8f0;">
-          <strong>Rekorunu Listeye Yazdır!</strong> Yüksek skor yaptığında aşağıdaki butona tıklayarak GitHub üzerinden otomatik doldurulmuş skor bildirimini (ekran görüntünü sürükleyip ekleyerek) gönderebilirsin; onaylanan rekorlar resmi Skor Tablosuna eklenir:
+          <strong>Rekorunu Listeye Yazdır!</strong> Yüksek skor yaptığında aşağıdaki butona tıklayarak GitHub üzerinden
+          otomatik doldurulmuş skor bildirimini (ekran görüntünü sürükleyip ekleyerek) gönderebilirsin; onaylanan
+          rekorlar resmi Skor Tablosuna eklenir:
         </p>
         <div class="lb-actions">
           <a id="sendScoreGithubLink" class="btn-pill" href="#" target="_blank" rel="noopener noreferrer">
@@ -853,12 +898,12 @@
     const TILE = 64;
 
     // GitHub deponuzu açtığınızda kendi repo adresinizi buraya yazın:
-    const GITHUB_REPO_URL = 'https://github.com/KULLANICI_ADINIZ/super-apple-quest';
+    const GITHUB_REPO_URL = 'https://github.com/Lightning-S99/Super-Apple-Quest.git';
 
     // GitHub Issue ile yüksek skor gönderen oyuncuları bu listeye ekleyebilirsiniz
     const LEADERBOARD_DATA = [
-      { name: 'Mustafa (Kurucu)',         mode: 'Give me Pear Man', score: 9850 },
-      { name: 'Kardeşi Yusuf',            mode: 'Give me Pear Man', score: 8420 },
+      { name: 'Mustafa (Kurucu)', mode: 'Give me Pear Man', score: 9850 },
+      { name: 'Kardeşi Yusuf', mode: 'Give me Pear Man', score: 8420 },
       { name: 'Sıradaki Şampiyon Sen Ol!', mode: 'GitHub ile Gönder', score: '—' }
     ];
 
@@ -909,16 +954,16 @@
     // 2. HARİCİ SPRITE GÖRSELLERİ VE SES DOSYALARI HARİTASI
     // ============================================================
     const SPRITE_PATHS = {
-      mustafa:    'assets/sprites/mustafa.png',
-      yusuf:      'assets/sprites/yusuf.png',
-      droidbot:   'assets/sprites/droidbot.png',
-      zamzun:     'assets/sprites/zamzun.png',
-      zfuld:      'assets/sprites/zfuld.png',
-      ipear18:    'assets/sprites/ipear18.png',
-      soda:       'assets/sprites/soda.png',
-      durum:      'assets/sprites/durum.png',
-      latte:      'assets/sprites/latte.png',
-      burger:     'assets/sprites/burger.png',
+      mustafa: 'assets/sprites/mustafa.png',
+      yusuf: 'assets/sprites/yusuf.png',
+      droidbot: 'assets/sprites/droidbot.png',
+      zamzun: 'assets/sprites/zamzun.png',
+      zfuld: 'assets/sprites/zfuld.png',
+      ipear18: 'assets/sprites/ipear18.png',
+      soda: 'assets/sprites/soda.png',
+      durum: 'assets/sprites/durum.png',
+      latte: 'assets/sprites/latte.png',
+      burger: 'assets/sprites/burger.png',
       smartwatch: 'assets/sprites/smartwatch.png',
       headphones: 'assets/sprites/headphones.png'
     };
@@ -1042,27 +1087,27 @@
           fillRow(m, 7, 65, 70, 3);
         }),
         enemies: [
-          { type: 'normal',  tx: 14, ty: 8 },
-          { type: 'normal',  tx: 25, ty: 8 },
-          { type: 'normal',  tx: 37, ty: 8 },
-          { type: 'fast',    tx: 47, ty: 4 },
-          { type: 'normal',  tx: 55, ty: 8 },
+          { type: 'normal', tx: 14, ty: 8 },
+          { type: 'normal', tx: 25, ty: 8 },
+          { type: 'normal', tx: 37, ty: 8 },
+          { type: 'fast', tx: 47, ty: 4 },
+          { type: 'normal', tx: 55, ty: 8 },
           { type: 'jumping', tx: 67, ty: 8 },
-          { type: 'boss',    tx: 77, ty: 7, name: 'ZAMZUN ULTRA v1' }
+          { type: 'boss', tx: 77, ty: 7, name: 'ZAMZUN ULTRA v1' }
         ],
         items: [
-          { type: 'coin',       tx: 10, ty: 7 },
-          { type: 'coin',       tx: 12, ty: 7, bonus: true },
-          { type: 'coin',       tx: 16, ty: 5 },
-          { type: 'soda',       tx: 18, ty: 5 },
-          { type: 'coin',       tx: 24, ty: 7, bonus: true },
+          { type: 'coin', tx: 10, ty: 7 },
+          { type: 'coin', tx: 12, ty: 7, bonus: true },
+          { type: 'coin', tx: 16, ty: 5 },
+          { type: 'soda', tx: 18, ty: 5 },
+          { type: 'coin', tx: 24, ty: 7, bonus: true },
           { type: 'smartwatch', tx: 31, ty: 6, bonus: true },
-          { type: 'durum',      tx: 46, ty: 5 },
-          { type: 'coin',       tx: 48, ty: 5, bonus: true },
-          { type: 'soda',       tx: 54, ty: 7 },
-          { type: 'coin',       tx: 66, ty: 6 },
+          { type: 'durum', tx: 46, ty: 5 },
+          { type: 'coin', tx: 48, ty: 5, bonus: true },
+          { type: 'soda', tx: 54, ty: 7 },
+          { type: 'coin', tx: 66, ty: 6 },
           { type: 'headphones', tx: 68, ty: 6, bonus: true },
-          { type: 'soda',       tx: 72, ty: 9 }
+          { type: 'soda', tx: 72, ty: 9 }
         ],
         goalTx: 85
       },
@@ -1108,27 +1153,27 @@
           fillRow(m, 7, 67, 71, 3);
         }),
         enemies: [
-          { type: 'normal',  tx: 10, ty: 6 },
-          { type: 'fast',    tx: 22, ty: 8 },
+          { type: 'normal', tx: 10, ty: 6 },
+          { type: 'fast', tx: 22, ty: 8 },
           { type: 'jumping', tx: 31, ty: 8 },
-          { type: 'fast',    tx: 42, ty: 8 },
+          { type: 'fast', tx: 42, ty: 8 },
           { type: 'jumping', tx: 52, ty: 8 },
-          { type: 'fast',    tx: 60, ty: 8 },
-          { type: 'normal',  tx: 69, ty: 8 },
-          { type: 'boss',    tx: 77, ty: 7, name: 'ZAMZUN ULTRA v2' }
+          { type: 'fast', tx: 60, ty: 8 },
+          { type: 'normal', tx: 69, ty: 8 },
+          { type: 'boss', tx: 77, ty: 7, name: 'ZAMZUN ULTRA v2' }
         ],
         items: [
-          { type: 'coin',       tx: 8,  ty: 7 },
-          { type: 'latte',      tx: 16, ty: 6 },
-          { type: 'soda',       tx: 22, ty: 4 },
-          { type: 'coin',       tx: 28, ty: 6, bonus: true },
+          { type: 'coin', tx: 8, ty: 7 },
+          { type: 'latte', tx: 16, ty: 6 },
+          { type: 'soda', tx: 22, ty: 4 },
+          { type: 'coin', tx: 28, ty: 6, bonus: true },
           { type: 'smartwatch', tx: 35, ty: 7, bonus: true },
-          { type: 'durum',      tx: 42, ty: 5 },
-          { type: 'coin',       tx: 47, ty: 6, bonus: true },
-          { type: 'latte',      tx: 55, ty: 5 },
+          { type: 'durum', tx: 42, ty: 5 },
+          { type: 'coin', tx: 47, ty: 6, bonus: true },
+          { type: 'latte', tx: 55, ty: 5 },
           { type: 'headphones', tx: 62, ty: 7, bonus: true },
-          { type: 'soda',       tx: 70, ty: 6 },
-          { type: 'coin',       tx: 72, ty: 9, bonus: true }
+          { type: 'soda', tx: 70, ty: 6 },
+          { type: 'coin', tx: 72, ty: 9, bonus: true }
         ],
         goalTx: 85
       },
@@ -1171,25 +1216,25 @@
           fillRow(m, 7, 66, 70, 3);
         }),
         enemies: [
-          { type: 'fast',    tx: 11, ty: 6 },
-          { type: 'fold',    tx: 26, ty: 8 },
+          { type: 'fast', tx: 11, ty: 6 },
+          { type: 'fold', tx: 26, ty: 8 },
           { type: 'jumping', tx: 33, ty: 8 },
-          { type: 'fold',    tx: 46, ty: 8 },
-          { type: 'fast',    tx: 53, ty: 8 },
-          { type: 'fold',    tx: 67, ty: 8 },
+          { type: 'fold', tx: 46, ty: 8 },
+          { type: 'fast', tx: 53, ty: 8 },
+          { type: 'fold', tx: 67, ty: 8 },
           { type: 'jumping', tx: 71, ty: 8 },
-          { type: 'boss',    tx: 77, ty: 7, name: 'MEGA Z-FULD BOSS' }
+          { type: 'boss', tx: 77, ty: 7, name: 'MEGA Z-FULD BOSS' }
         ],
         items: [
-          { type: 'coin',       tx: 9,  ty: 7 },
-          { type: 'coin',       tx: 17, ty: 6, bonus: true },
-          { type: 'burger',     tx: 26, ty: 6 },
+          { type: 'coin', tx: 9, ty: 7 },
+          { type: 'coin', tx: 17, ty: 6, bonus: true },
+          { type: 'burger', tx: 26, ty: 6 },
           { type: 'smartwatch', tx: 31, ty: 4, bonus: true },
-          { type: 'durum',      tx: 39, ty: 5 },
-          { type: 'coin',       tx: 49, ty: 5, bonus: true },
-          { type: 'latte',      tx: 58, ty: 6 },
+          { type: 'durum', tx: 39, ty: 5 },
+          { type: 'coin', tx: 49, ty: 5, bonus: true },
+          { type: 'latte', tx: 58, ty: 6 },
           { type: 'headphones', tx: 68, ty: 6, bonus: true },
-          { type: 'burger',     tx: 72, ty: 9, bonus: true }
+          { type: 'burger', tx: 72, ty: 9, bonus: true }
         ],
         goalTx: 85
       },
@@ -1238,26 +1283,26 @@
           fillRow(m, 6, 69, 72, 3);
         }),
         enemies: [
-          { type: 'fast',    tx: 9,  ty: 6 },
-          { type: 'fold',    tx: 18, ty: 5 },
+          { type: 'fast', tx: 9, ty: 6 },
+          { type: 'fold', tx: 18, ty: 5 },
           { type: 'jumping', tx: 27, ty: 6 },
-          { type: 'fold',    tx: 42, ty: 8 },
-          { type: 'fast',    tx: 47, ty: 8 },
+          { type: 'fold', tx: 42, ty: 8 },
+          { type: 'fast', tx: 47, ty: 8 },
           { type: 'jumping', tx: 51, ty: 6 },
-          { type: 'fold',    tx: 60, ty: 8 },
-          { type: 'fast',    tx: 70, ty: 8 },
-          { type: 'boss',    tx: 77, ty: 7, name: 'DEPO ZAMZUN ULTRA' }
+          { type: 'fold', tx: 60, ty: 8 },
+          { type: 'fast', tx: 70, ty: 8 },
+          { type: 'boss', tx: 77, ty: 7, name: 'DEPO ZAMZUN ULTRA' }
         ],
         items: [
-          { type: 'coin',       tx: 8,  ty: 7 },
+          { type: 'coin', tx: 8, ty: 7 },
           { type: 'smartwatch', tx: 12, ty: 5 },
-          { type: 'soda',       tx: 18, ty: 6 },
+          { type: 'soda', tx: 18, ty: 6 },
           { type: 'headphones', tx: 30, ty: 4 },
-          { type: 'burger',     tx: 38, ty: 4 },
-          { type: 'coin',       tx: 45, ty: 6, bonus: true },
-          { type: 'latte',      tx: 55, ty: 4 },
+          { type: 'burger', tx: 38, ty: 4 },
+          { type: 'coin', tx: 45, ty: 6, bonus: true },
+          { type: 'latte', tx: 55, ty: 4 },
           { type: 'smartwatch', tx: 64, ty: 6, bonus: true },
-          { type: 'durum',      tx: 71, ty: 5 },
+          { type: 'durum', tx: 71, ty: 5 },
           { type: 'headphones', tx: 73, ty: 9, bonus: true }
         ],
         goalTx: 85
@@ -1304,25 +1349,25 @@
           fillRow(m, 6, 77, 81, 3);
         }),
         enemies: [
-          { type: 'fast',    tx: 10, ty: 6 },
-          { type: 'fold',    tx: 24, ty: 8 },
+          { type: 'fast', tx: 10, ty: 6 },
+          { type: 'fold', tx: 24, ty: 8 },
           { type: 'jumping', tx: 30, ty: 6 },
-          { type: 'fold',    tx: 38, ty: 8 },
-          { type: 'fast',    tx: 43, ty: 8 },
+          { type: 'fold', tx: 38, ty: 8 },
+          { type: 'fast', tx: 43, ty: 8 },
           { type: 'jumping', tx: 52, ty: 4 },
-          { type: 'fold',    tx: 57, ty: 8 },
-          { type: 'fast',    tx: 64, ty: 8 },
-          { type: 'boss',    tx: 76, ty: 7, name: 'FINAL ZAMZUN S-ULTRA MAX', isFinal: true }
+          { type: 'fold', tx: 57, ty: 8 },
+          { type: 'fast', tx: 64, ty: 8 },
+          { type: 'boss', tx: 76, ty: 7, name: 'FINAL ZAMZUN S-ULTRA MAX', isFinal: true }
         ],
         items: [
-          { type: 'coin',       tx: 9,  ty: 7 },
-          { type: 'latte',      tx: 23, ty: 5 },
+          { type: 'coin', tx: 9, ty: 7 },
+          { type: 'latte', tx: 23, ty: 5 },
           { type: 'smartwatch', tx: 30, ty: 7 },
-          { type: 'burger',     tx: 41, ty: 6 },
-          { type: 'coin',       tx: 52, ty: 5, bonus: true },
+          { type: 'burger', tx: 41, ty: 6 },
+          { type: 'coin', tx: 52, ty: 5, bonus: true },
           { type: 'headphones', tx: 60, ty: 6 },
-          { type: 'durum',      tx: 70, ty: 5 },
-          { type: 'soda',       tx: 79, ty: 5 },
+          { type: 'durum', tx: 70, ty: 5 },
+          { type: 'soda', tx: 79, ty: 5 },
           { type: 'smartwatch', tx: 75, ty: 5, bonus: true }
         ],
         goalTx: 85,
@@ -1342,7 +1387,7 @@
       }
     }
     function saveSetting(key, val) {
-      try { localStorage.setItem(key, String(val)); } catch (e) {}
+      try { localStorage.setItem(key, String(val)); } catch (e) { }
     }
 
     const settings = {
@@ -1371,7 +1416,7 @@
         }
         this.preloadVoices();
         if (this.ctx && this.ctx.state === 'suspended') {
-          this.ctx.resume().catch(() => {});
+          this.ctx.resume().catch(() => { });
         }
       },
 
@@ -1384,20 +1429,20 @@
             a.preload = 'auto';
             a.volume = this.getGainScale();
             this.voiceAudioMap[key] = a;
-          } catch (e) {}
+          } catch (e) { }
         }
       },
 
       syncVolume() {
         const vol = this.getGainScale();
         for (const a of Object.values(this.voiceAudioMap)) {
-          try { a.volume = vol; } catch (e) {}
+          try { a.volume = vol; } catch (e) { }
         }
         if (this.currentVoiceAudio) {
           try {
             this.currentVoiceAudio.volume = vol;
             if (settings.muted) this.currentVoiceAudio.pause();
-          } catch (e) {}
+          } catch (e) { }
         }
       },
 
@@ -1427,8 +1472,8 @@
           this.currentVoiceAudio = audio;
           this.voiceDuckUntil = performance.now() + 3400;
           const p = audio.play();
-          if (p && p.catch) p.catch(() => {});
-        } catch (e) {}
+          if (p && p.catch) p.catch(() => { });
+        } catch (e) { }
       },
 
       tone(freq, dur, type = 'square', vol = 0.11, slideTo = null, delay = 0) {
@@ -1450,7 +1495,7 @@
           gain.connect(this.ctx.destination);
           osc.start(now);
           osc.stop(now + dur + 0.01);
-        } catch (e) {}
+        } catch (e) { }
       },
 
       sfxDialogueBlip(mood = 'success') {
@@ -2068,11 +2113,11 @@
         .filter(it => diff.spawnBonusItems || !it.bonus)
         .map(it => {
           const sizeMap = {
-            coin:       { w: 36, h: 36 },
-            soda:       { w: 44, h: 60 },
-            durum:      { w: 50, h: 62 },
-            latte:      { w: 48, h: 64 },
-            burger:     { w: 56, h: 56 },
+            coin: { w: 36, h: 36 },
+            soda: { w: 44, h: 60 },
+            durum: { w: 50, h: 62 },
+            latte: { w: 48, h: 64 },
+            burger: { w: 56, h: 56 },
             smartwatch: { w: 48, h: 56 },
             headphones: { w: 52, h: 48 }
           };
@@ -3204,7 +3249,7 @@
 
       if (showBrothers) {
         if (SPRITE_IMAGES.mustafa) ctx.drawImage(SPRITE_IMAGES.mustafa, 245, 290, 74, 154);
-        if (SPRITE_IMAGES.yusuf)   ctx.drawImage(SPRITE_IMAGES.yusuf,   960, 290, 80, 154);
+        if (SPRITE_IMAGES.yusuf) ctx.drawImage(SPRITE_IMAGES.yusuf, 960, 290, 80, 154);
       }
 
       if (quoteText) {
@@ -3296,7 +3341,7 @@
 
         if (SPRITE_IMAGES.mustafa) ctx.drawImage(SPRITE_IMAGES.mustafa, 340, 62, 118, 250);
         if (SPRITE_IMAGES.ipear18) ctx.drawImage(SPRITE_IMAGES.ipear18, 545, 78, 190, 215);
-        if (SPRITE_IMAGES.yusuf)   ctx.drawImage(SPRITE_IMAGES.yusuf,   810, 62, 126, 250);
+        if (SPRITE_IMAGES.yusuf) ctx.drawImage(SPRITE_IMAGES.yusuf, 810, 62, 126, 250);
 
         drawText('TEBRİKLER MUSTAFA!', W / 2, 336, '#fde047', 44, 'center');
         drawText('TÜM BÖLÜMLERİ GEÇİP iPEAR 18 PRO\'YA ULAŞTIN!', W / 2, 396, '#ffffff', 24, 'center');
@@ -3330,4 +3375,5 @@
     requestAnimationFrame(gameLoop);
   </script>
 </body>
+
 </html>
