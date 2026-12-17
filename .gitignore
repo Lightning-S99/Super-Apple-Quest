@@ -1,0 +1,11 @@
+# macOS gizli sistem dosyaları
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editör ve geçici dosyalar
+.vscode/
+.idea/
+*.log
+*.mov

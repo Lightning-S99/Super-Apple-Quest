@@ -1,0 +1,3333 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'self';">
+  <title>Super Apple Quest — Mustafa'nın iPear 18 Pro Macerası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #060913;
+      --bg-panel: rgba(12, 19, 38, 0.92);
+      --border-glow: rgba(56, 189, 248, 0.45);
+      --accent-blue: #38bdf8;
+      --accent-gold: #fde047;
+      --accent-green: #4ade80;
+      --accent-red: #ff4757;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-pixel: "Pixelify Sans", "Courier New", system-ui, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-pixel);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #gameContainer {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #142240 0%, #050811 100%);
+    }
+
+    #gameCanvas {
+      display: block;
+      box-shadow: 0 0 48px rgba(0, 180, 255, 0.28), 0 0 10px rgba(255, 255, 255, 0.14);
+      border: 2px solid var(--border-glow);
+      border-radius: 10px;
+      background: #050811;
+    }
+
+    /* ============================================================
+       ANASAYFA (HOME SCREEN OVERLAY)
+       ============================================================ */
+    #homeScreen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      background: radial-gradient(circle at top, rgba(22, 38, 76, 0.94) 0%, rgba(5, 8, 17, 0.97) 100%);
+      z-index: 20;
+      overflow-y: auto;
+    }
+
+    #homeScreen.hidden {
+      display: none;
+    }
+
+    .home-card {
+      width: min(940px, 96vw);
+      max-height: 95vh;
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 2px solid var(--border-glow);
+      border-radius: 18px;
+      padding: 20px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(56, 189, 248, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .home-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      padding-bottom: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-avatars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+
+    .hero-avatars img {
+      height: 58px;
+      width: auto;
+      image-rendering: pixelated;
+    }
+
+    .home-title {
+      font-size: clamp(22px, 3.2vw, 34px);
+      color: var(--accent-gold);
+      letter-spacing: 0.6px;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.8);
+      line-height: 1.1;
+    }
+
+    .home-subtitle {
+      font-size: clamp(13px, 1.5vw, 16px);
+      color: var(--accent-blue);
+      margin-top: 4px;
+    }
+
+    .highscore-pill {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.16), rgba(234, 179, 8, 0.06));
+      border: 2px solid rgba(253, 224, 71, 0.6);
+      border-radius: 12px;
+      padding: 8px 14px;
+      text-align: right;
+    }
+
+    .highscore-pill span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .highscore-pill strong {
+      font-size: 22px;
+      color: var(--accent-gold);
+    }
+
+    /* Zorluk Seçimi */
+    .section-label {
+      font-size: 14px;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .difficulty-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .diff-card {
+      text-align: left;
+      font-family: var(--font-pixel);
+      background: rgba(15, 23, 42, 0.78);
+      border: 2px solid rgba(148, 163, 184, 0.3);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .diff-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-blue);
+    }
+
+    .diff-card.active[data-diff="0"] {
+      background: linear-gradient(135deg, rgba(22, 101, 52, 0.55), rgba(15, 23, 42, 0.92));
+      border-color: var(--accent-green);
+      box-shadow: 0 0 20px rgba(74, 222, 128, 0.22);
+    }
+
+    .diff-card.active[data-diff="1"] {
+      background: linear-gradient(135deg, rgba(153, 27, 27, 0.55), rgba(15, 23, 42, 0.92));
+      border-color: var(--accent-red);
+      box-shadow: 0 0 20px rgba(255, 71, 87, 0.25);
+    }
+
+    .diff-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .diff-name {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .diff-tag {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent-gold);
+    }
+
+    .diff-desc {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.35;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* Hızlı Ses & Diyalog Ayar Barı */
+    .settings-bar {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 12px 16px;
+      align-items: center;
+    }
+
+    .setting-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .volume-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+    }
+
+    .btn-pill {
+      font-family: var(--font-pixel);
+      font-size: 14px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      background: rgba(30, 41, 59, 0.9);
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .btn-pill:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent-blue);
+    }
+
+    .btn-pill[aria-pressed="true"] {
+      background: rgba(250, 204, 21, 0.2);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .voice-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+      width: 100%;
+    }
+
+    /* Başlat & Alt Menü Butonları */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-start {
+      flex: 1 1 260px;
+      font-family: var(--font-pixel);
+      font-size: 22px;
+      font-weight: 700;
+      padding: 14px 22px;
+      border-radius: 14px;
+      border: 2px solid #86efac;
+      background: linear-gradient(135deg, #16a34a, #0284c7);
+      color: #fff;
+      cursor: pointer;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-start:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+    }
+
+    .sub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .controls-footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
+
+    /* ============================================================
+       YEREL HTML <dialog> MODALLARI (Modern Web Guidance Uyumlu)
+       ============================================================ */
+    dialog {
+      margin: auto;
+      padding: 0;
+      border: 2px solid var(--accent-blue);
+      border-radius: 18px;
+      background: #0c1428;
+      color: var(--text-main);
+      width: min(760px, 94vw);
+      max-height: 88vh;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(4px);
+    }
+
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .dialog-head h1 {
+      font-family: var(--font-pixel);
+      font-size: 22px;
+      color: var(--accent-gold);
+    }
+
+    .dialog-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .dialog-foot {
+      padding: 12px 20px;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .key-card {
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    kbd {
+      font-family: var(--font-pixel);
+      background: #1e293b;
+      border: 1px solid var(--accent-blue);
+      color: var(--accent-gold);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .lore-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .lore-box {
+      background: rgba(15, 23, 42, 0.72);
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .lore-box.likes { border-color: rgba(74, 222, 128, 0.5); }
+    .lore-box.hates { border-color: rgba(255, 71, 87, 0.5); }
+
+    .lore-box h2 {
+      font-family: var(--font-pixel);
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .lore-box.likes h2 { color: var(--accent-green); }
+    .lore-box.hates h2 { color: var(--accent-red); }
+
+    .lore-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .lore-item:last-child { border-bottom: none; }
+
+    .lore-item img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .lore-item strong {
+      display: block;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .lore-item small {
+      color: #cbd5e1;
+      font-size: 12px;
+    }
+
+    /* Skor Tablosu */
+    .lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .lb-table th, .lb-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .lb-table th {
+      font-family: var(--font-pixel);
+      color: var(--accent-blue);
+      font-size: 15px;
+    }
+
+    .lb-share-box {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    a.btn-pill {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ============================================================
+       MOBİL DOKUNMATİK KONTROLLER
+       ============================================================ */
+    #mobileControls {
+      position: absolute;
+      bottom: 16px;
+      left: 0;
+      width: 100%;
+      height: 96px;
+      display: none;
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    #mobileControls.visible {
+      display: block;
+    }
+
+    .touch-btn {
+      position: absolute;
+      bottom: 10px;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.65);
+      background: rgba(15, 25, 48, 0.68);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: bold;
+      pointer-events: auto;
+      touch-action: none;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+    }
+
+    .touch-btn:active, .touch-btn.active {
+      background: rgba(0, 168, 255, 0.8);
+      border-color: #fff;
+      transform: scale(0.94);
+    }
+
+    #leftBtn { left: 22px; }
+    #rightBtn { left: 108px; }
+    #jumpBtn {
+      right: 24px;
+      width: 82px;
+      height: 82px;
+      background: rgba(0, 140, 255, 0.52);
+      border-color: rgba(130, 220, 255, 0.9);
+    }
+    #pauseBtnMobile {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      bottom: auto;
+      width: 44px;
+      height: 44px;
+      font-size: 16px;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .difficulty-grid, .settings-bar, .lore-columns {
+        grid-template-columns: 1fr;
+      }
+      .home-card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="gameContainer">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- OYUNCU ODAKLI ANASAYFA -->
+    <section id="homeScreen" aria-label="Ana Menü">
+      <div class="home-card">
+        <header class="home-header">
+          <div class="brand-group">
+            <div class="hero-avatars">
+              <img src="assets/sprites/mustafa.png" alt="Mustafa">
+              <img src="assets/sprites/yusuf.png" alt="Kardeşi Yusuf">
+            </div>
+            <div>
+              <h1 class="home-title">SUPER APPLE QUEST</h1>
+              <p class="home-subtitle">Mustafa'nın iPear 18 Pro Macerası &bull; 16-Bit Arcade</p>
+            </div>
+          </div>
+          <div class="highscore-pill">
+            <span>EN YÜKSEK SKORUN</span>
+            <strong id="homeHighScore">0</strong>
+          </div>
+        </header>
+
+        <!-- ZORLUK SEÇİMİ -->
+        <div>
+          <div class="section-label">1. Zorluk Seviyesini Seç</div>
+          <div class="difficulty-grid">
+            <button type="button" class="diff-card" id="diffStoryBtn" data-diff="0">
+              <div class="diff-header">
+                <span class="diff-name" style="color: #4ade80;">Give me Story</span>
+                <span class="diff-tag">Hikâye &amp; Keşif</span>
+              </div>
+              <p class="diff-desc">
+                Oyunu ve mekanikleri tanımak, ileri bölümleri görmek için ideal. Düşmanların sağlığı ve hasarı daha az, süre daha bol; karakter hasarı ve etraftaki ödül sayısı dengeli olarak daha azdır.
+              </p>
+            </button>
+
+            <button type="button" class="diff-card active" id="diffPearBtn" data-diff="1">
+              <div class="diff-header">
+                <span class="diff-name" style="color: #ff6b81;">Give me Pear Man</span>
+                <span class="diff-tag">Yüksek Ödül &amp; Zorlu</span>
+              </div>
+              <p class="diff-desc">
+                Gerçek meydan okuma! Düşmanlar çok daha sert vurur ve süre daha kısıtlıdır; karşılığında tam hasar vurursun, haritada ekstra Pear ödülleri çıkar ve skor çarpanı 1.75x olur.
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <!-- SES & ETKİLEŞİM DİYALOG AYARLARI -->
+        <div class="settings-bar">
+          <div class="setting-item">
+            <span style="font-size: 15px;">🔊 Ses Ayarı</span>
+            <div class="volume-wrap">
+              <input type="range" id="volumeSlider" min="0" max="100" value="85" aria-label="Genel Ses Seviyesi">
+              <span id="volumeValue" style="min-width: 38px; text-align: right; color: #fde047;">85%</span>
+              <button type="button" class="btn-pill" id="muteToggleBtn" aria-pressed="false">Açık</button>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <span style="font-size: 15px;">💬 Etkileşim Sesleri</span>
+            <button type="button" class="btn-pill" id="voiceModeBtn" aria-pressed="false">
+              🔊 Sesli Konuşma
+            </button>
+            <div class="voice-hint" id="voiceModeHint">
+              Sesli konuşma açık: Mustafa'nın gerçek sesli tepkileri çalar. Kapatınca üstte efektli yorum kutusu açılır.
+            </div>
+          </div>
+        </div>
+
+        <!-- BAŞLAT VE BİLGİ BUTONLARI -->
+        <div class="action-row">
+          <button type="button" class="btn-start" id="startGameBtn">▶ OYUNA BAŞLA (ENTER)</button>
+          <div class="sub-nav">
+            <button type="button" class="btn-pill" id="openHowToBtn">🎮 Nasıl Oynanır &amp; Tuşlar</button>
+            <button type="button" class="btn-pill" id="openLoreBtn">❤️ Sevdikleri &amp; Nefret Ettikleri</button>
+            <button type="button" class="btn-pill" id="openLeaderboardBtn">🏆 Skor Tablosu</button>
+          </div>
+        </div>
+
+        <div class="controls-footer">
+          Hareket: <strong>A/D</strong> veya <strong>◀/▶</strong> &bull; Zıpla: <strong>Space / W / ▲</strong> &bull; Duraklat: <strong>P</strong> &bull; Ses: <strong>M</strong> &bull; Geçişler: <strong>Enter</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOBİL DOKUNMATİK BUTONLAR -->
+    <div id="mobileControls">
+      <div id="leftBtn" class="touch-btn" aria-label="Sol">&#9664;</div>
+      <div id="rightBtn" class="touch-btn" aria-label="Sağ">&#9654;</div>
+      <div id="jumpBtn" class="touch-btn" aria-label="Zıpla">&#9650;</div>
+      <div id="pauseBtnMobile" class="touch-btn" aria-label="Duraklat">II</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       DIALOG 1: NASIL OYNANIR & OYNANIŞ TUŞLARI
+       ============================================================ -->
+  <dialog id="howToPlayDialog" closedby="any" aria-labelledby="howToTitle">
+    <div class="dialog-head">
+      <h1 id="howToTitle">🎮 Nasıl Oynanır &amp; Oynanış Tuşları</h1>
+      <form method="dialog"><button type="submit" class="btn-pill">✕</button></form>
+    </div>
+    <div class="dialog-body">
+      <p>
+        <strong>Amaç:</strong> Mustafa ile 5 arcade bölümü aş! Karşına çıkan <strong>Droid-Bot, Zamzun ve katlanan Z-Fuld</strong> düşmanlarının <strong>üstüne zıplayarak</strong> onları etkisiz hale getir.
+      </p>
+      <p>
+        Her bölümün sonunda kardeşi <strong>Yusuf</strong> seni bekliyor; onun yanına ulaştığında bölüm biter ve <strong>Enter</strong> tuşuna basarak sıradaki bölüme geçersiniz. <strong>5. Bölümün (Final)</strong> sonunda ise efsanevi <strong>iPear 18 Pro</strong> seni bekliyor!
+      </p>
+      <p style="color: #fca5a5;">
+        <strong>⏰ Süre &amp; Checkpoint Kuralı:</strong> Bölüm içinde düştüğünde veya canın bittiğinde, son geçtiğin <strong>Checkpoint</strong> bayrağından (yoksa bölüm başından) doğarsın ancak <strong>süre yenilenmez</strong> ve kaldığı saniyeden devam eder! Süre sıfırlanırsa <strong>oyun biter (Game Over)</strong>. Pear Watch toplayarak <strong>+12 saniye</strong> kazanabilirsin.
+      </p>
+
+      <div class="key-grid">
+        <div class="key-card"><span>Sola / Sağa Hareket</span><span><kbd>A</kbd> <kbd>D</kbd> / <kbd>◀</kbd> <kbd>▶</kbd></span></div>
+        <div class="key-card"><span>Zıpla (Basılı Tut = Yüksek)</span><span><kbd>Space</kbd> / <kbd>W</kbd> / <kbd>▲</kbd></span></div>
+        <div class="key-card"><span>Seviye Geçişi / Onay</span><kbd>Enter</kbd></div>
+        <div class="key-card"><span>Duraklat / Devam</span><kbd>P</kbd></div>
+        <div class="key-card"><span>Sesi Kapat / Aç</span><kbd>M</kbd></div>
+        <div class="key-card"><span>Mobil Kontroller</span><kbd>Dokunmatik</kbd></div>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog"><button type="submit" class="btn-pill" autofocus>Anladım, Kapat</button></form>
+    </div>
+  </dialog>
+
+  <!-- ============================================================
+       DIALOG 2: MUSTAFA'NIN SEVDİKLERİ & NEFRET ETTİKLERİ
+       ============================================================ -->
+  <dialog id="mustafaLoreDialog" closedby="any" aria-labelledby="loreTitle">
+    <div class="dialog-head">
+      <h1 id="loreTitle">❤️ Mustafa'nın Sevdikleri &amp; Nefret Ettikleri</h1>
+      <form method="dialog"><button type="submit" class="btn-pill">✕</button></form>
+    </div>
+    <div class="dialog-body">
+      <div class="lore-columns">
+        <div class="lore-box likes">
+          <h2>❤️ En Sevdikleri (Topla!)</h2>
+          <div class="lore-item">
+            <img src="assets/sprites/soda.png" alt="330ml Klasik Soda">
+            <div><strong>Gimsan 330ml Klasik Soda</strong><small>+25 HP (Story +29 HP) can doldurur.</small></div>
+          </div>
+          <div class="lore-item">
+            <img src="assets/sprites/durum.png" alt="Çiğ Köfte Dürüm">
+            <div><strong>Gimsan Çiğ Köfte Dürüm</strong><small>+45 HP (Story +52 HP) bol can yeniler.</small></div>
+          </div>
+          <div class="lore-item">
+            <img src="assets/sprites/latte.png" alt="Latte Kahve">
+            <div><strong>Starbeans Latte Kahve</strong><small>+30 HP ve 5 saniye Kafein Hızı verir!</small></div>
+          </div>
+          <div class="lore-item">
+            <img src="assets/sprites/burger.png" alt="Taç Burger">
+            <div><strong>Burger Boss Taç Burger</strong><small>+60 HP (Story +69 HP) büyük can tazelemesi sağlar.</small></div>
+          </div>
+          <div class="lore-item">
+            <img src="assets/sprites/smartwatch.png" alt="Pear Watch">
+            <div><strong>Pear Watch</strong><small>+12 Saniye ek süre ve +250 bonus puan!</small></div>
+          </div>
+          <div class="lore-item">
+            <img src="assets/sprites/headphones.png" alt="PearPods Pro">
+            <div><strong>PearPods Pro</strong><small>1 darbe emen Gürültü Engelleme Kalkanı +250 puan!</small></div>
+          </div>
+          <div class="lore-item">
+            <img src="assets/sprites/ipear18.png" alt="iPear 18 Pro">
+            <div><strong>iPear 18 Pro (Final Ödülü)</strong><small>5. bölümün sonundaki büyük hedef!</small></div>
+          </div>
+        </div>
+
+        <div class="lore-box hates">
+          <h2>💢 Nefret Ettikleri (Ez veya Kaç!)</h2>
+          <div class="lore-item">
+            <img src="assets/sprites/droidbot.png" alt="Droid-Bot">
+            <div><strong>Yeşil Balonlu Droid-Bot</strong><small>Yürür ve zıplar. Üstüne zıplayıp ez!</small></div>
+          </div>
+          <div class="lore-item">
+            <img src="assets/sprites/zamzun.png" alt="Zamzun Ultra">
+            <div><strong>Zamzun Ultra &amp; Boss</strong><small>Hızlı kovalar, Boss hali lazer mermi atar!</small></div>
+          </div>
+          <div class="lore-item">
+            <img src="assets/sprites/zfuld.png" alt="Z-Fuld">
+            <div><strong>Katlanabilir Z-Fuld</strong><small>Katlanıp açılır, daha dayanıklıdır (2 ezme).</small></div>
+          </div>
+          <div class="lore-item">
+            <img src="assets/sprites/yusuf.png" alt="Kardeşi Yusuf">
+            <div><strong>Not: Kardeşi Yusuf</strong><small>Düşman değil! Bölüm sonlarında Mustafa'yı bekler ve sonraki bölüme geçirir.</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog"><button type="submit" class="btn-pill" autofocus>Kapat</button></form>
+    </div>
+  </dialog>
+
+  <!-- ============================================================
+       DIALOG 3: SKOR TABLOSU & GITHUB REKOR PAYLAŞIMI
+       ============================================================ -->
+  <dialog id="leaderboardDialog" closedby="any" aria-labelledby="lbTitle">
+    <div class="dialog-head">
+      <h1 id="lbTitle">🏆 En Yüksek Skor &amp; Skor Tablosu</h1>
+      <form method="dialog"><button type="submit" class="btn-pill">✕</button></form>
+    </div>
+    <div class="dialog-body">
+      <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(250,204,21,0.12); border:1px solid rgba(250,204,21,0.5); border-radius:10px; padding:10px 14px;">
+        <span>Senin Bu Cihazdaki En Yüksek Skorun:</span>
+        <strong id="lbPersonalBest" style="font-family:var(--font-pixel); font-size:24px; color:#fde047;">0</strong>
+      </div>
+
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Oyuncu</th>
+            <th>Zorluk Modu</th>
+            <th>Skor</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+
+      <div class="lb-share-box">
+        <p style="font-size: 13px; color: #e2e8f0;">
+          <strong>Rekorunu Listeye Yazdır!</strong> Yüksek skor yaptığında aşağıdaki butona tıklayarak GitHub üzerinden otomatik doldurulmuş skor bildirimini (ekran görüntünü sürükleyip ekleyerek) gönderebilirsin; onaylanan rekorlar resmi Skor Tablosuna eklenir:
+        </p>
+        <div class="lb-actions">
+          <a id="sendScoreGithubLink" class="btn-pill" href="#" target="_blank" rel="noopener noreferrer">
+            🚀 GitHub'da Skor Bildirimi Aç (Issue)
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog"><button type="submit" class="btn-pill" autofocus>Kapat</button></form>
+    </div>
+  </dialog>
+
+  <script>
+    'use strict';
+
+    // ============================================================
+    // 1. SABİTLER, SKOR TABLOSU VE ZORLUK YAPILANDIRMASI
+    // ============================================================
+    const W = 1280;
+    const H = 720;
+    const TILE = 64;
+
+    // GitHub deponuzu açtığınızda kendi repo adresinizi buraya yazın:
+    const GITHUB_REPO_URL = 'https://github.com/KULLANICI_ADINIZ/super-apple-quest';
+
+    // GitHub Issue ile yüksek skor gönderen oyuncuları bu listeye ekleyebilirsiniz
+    const LEADERBOARD_DATA = [
+      { name: 'Mustafa (Kurucu)',         mode: 'Give me Pear Man', score: 9850 },
+      { name: 'Kardeşi Yusuf',            mode: 'Give me Pear Man', score: 8420 },
+      { name: 'Sıradaki Şampiyon Sen Ol!', mode: 'GitHub ile Gönder', score: '—' }
+    ];
+
+    // Fizik sabitleri (1280x720, 60 FPS sabit zaman adımı)
+    const GRAVITY = 1.35;
+    const MAX_FALL = 24.0;
+    const PLAYER_ACCEL = 1.32;
+    const PLAYER_FRICTION = 0.78;
+    const PLAYER_AIR_RESIST = 0.89;
+    const PLAYER_MAX_SPEED = 7.8;
+    const JUMP_FORCE = -26.8;
+    const JUMP_CUT_MULT = 0.48;
+    const COYOTE_FRAMES = 7;
+    const JUMP_BUFFER_FRAMES = 8;
+
+    const MAX_HP = 100;
+    const START_LIVES = 3;
+
+    // 2 Zorluk Modu: Give me Story & Give me Pear Man (mevcut dengeler korundu)
+    const DIFFICULTIES = [
+      {
+        id: 'story',
+        name: 'Give me Story',
+        enemyDmg: 12,
+        playerDmg: 75,
+        enemyHp: { normal: 75, fast: 75, jumping: 75, fold: 150, boss: 225, finalBoss: 300 },
+        speedMult: 0.82,
+        healMult: 1.15,
+        levelTimes: [135, 130, 125, 120, 130], // Daha bol keşif süresi
+        spawnBonusItems: false,                 // Etraftaki ekstra ödül sayısı daha az
+        scoreMult: 1.0
+      },
+      {
+        id: 'pearman',
+        name: 'Give me Pear Man',
+        enemyDmg: 28,
+        playerDmg: 100,
+        enemyHp: { normal: 100, fast: 100, jumping: 100, fold: 200, boss: 400, finalBoss: 500 },
+        speedMult: 1.12,
+        healMult: 1.0,
+        levelTimes: [85, 80, 80, 75, 85],       // Daha heyecanlı, adaptif kısa süre
+        spawnBonusItems: true,                  // Ekstra Pear ödülleri ve bonus altınlar açık
+        scoreMult: 1.75
+      }
+    ];
+
+    // ============================================================
+    // 2. HARİCİ SPRITE GÖRSELLERİ VE SES DOSYALARI HARİTASI
+    // ============================================================
+    const SPRITE_PATHS = {
+      mustafa:    'assets/sprites/mustafa.png',
+      yusuf:      'assets/sprites/yusuf.png',
+      droidbot:   'assets/sprites/droidbot.png',
+      zamzun:     'assets/sprites/zamzun.png',
+      zfuld:      'assets/sprites/zfuld.png',
+      ipear18:    'assets/sprites/ipear18.png',
+      soda:       'assets/sprites/soda.png',
+      durum:      'assets/sprites/durum.png',
+      latte:      'assets/sprites/latte.png',
+      burger:     'assets/sprites/burger.png',
+      smartwatch: 'assets/sprites/smartwatch.png',
+      headphones: 'assets/sprites/headphones.png'
+    };
+
+    const SPRITE_IMAGES = {};
+    for (const [key, src] of Object.entries(SPRITE_PATHS)) {
+      const img = new Image();
+      img.onload = () => { SPRITE_IMAGES[key] = img; };
+      img.src = src;
+    }
+
+    // Ses dosyalarının dosya adlarına göre tam eşleşmesi
+    const VOICE_CLIPS = {
+      level_enter: {
+        src: 'assets/sounds/level_enter_keske_karsimiza.m4a',
+        text: 'Keşke karşımıza çıksanız!'
+      },
+      hurt_1: {
+        src: 'assets/sounds/hurt_beni_delirtme.m4a',
+        text: 'Bak beni cinnete getirtme!'
+      },
+      hurt_2: {
+        src: 'assets/sounds/hurt_bedelini_odeyeceksin.m4a',
+        text: 'Bunun bedelini sen ödeyeceksin!'
+      },
+      hurt_3: {
+        src: 'assets/sounds/hurt_cinnet_bedel.m4a',
+        text: 'Bak beni cinnete getirtme! Bunun bedelini sen ödeyeceksin!'
+      },
+      stomp_keske: {
+        src: 'assets/sounds/stomp_keske.m4a',
+        text: 'Keeeşşşkeee!'
+      },
+      bastirarak: {
+        src: 'assets/sounds/bastirarak_soyluyorum.m4a',
+        text: 'Bastırarak söyleyeyim: Keşşşke!'
+      },
+      level_win_1: {
+        src: 'assets/sounds/level_win_ezaten.m4a',
+        text: 'Eee zaaatennn!'
+      },
+      level_win_2: {
+        src: 'assets/sounds/level_win_olmasi_gereken.mp4',
+        text: 'Olması gereken bu!'
+      },
+      final_win: {
+        src: 'assets/sounds/final_win_zaaaaten.mp4',
+        text: 'Eee zaaatennn! E zaten olması gereken bu!'
+      },
+      gameover: {
+        src: 'assets/sounds/gameover.m4a',
+        text: 'Adam ol biraz! Özrünü de dile, anladın mı?!'
+      }
+    };
+
+    const HURT_KEYS = ['hurt_1', 'hurt_2', 'hurt_3'];
+    let hurtClipIdx = 0;
+
+    // ============================================================
+    // 3. SEVİYE VERİLERİ (5 ARCADE SEVİYE + CHECKPOINT NOKTALARI)
+    // ============================================================
+    function buildLevelMap(builderFn) {
+      const rows = 12;
+      const cols = 90;
+      const map = Array.from({ length: rows }, () => Array(cols).fill(0));
+      for (let r = 0; r < rows; r++) {
+        map[r][0] = 1;
+        map[r][cols - 1] = 1;
+      }
+      for (let c = 1; c < cols - 1; c++) {
+        map[10][c] = 1;
+        map[11][c] = 1;
+      }
+      builderFn(map, rows, cols);
+      return map;
+    }
+
+    function fillRow(map, r, cStart, cEnd, val) {
+      for (let c = cStart; c <= cEnd; c++) {
+        if (map[r] && c >= 0 && c < map[r].length) map[r][c] = val;
+      }
+    }
+
+    function makePit(map, cStart, cEnd) {
+      fillRow(map, 10, cStart, cEnd, 0);
+      fillRow(map, 11, cStart, cEnd, 0);
+    }
+
+    const LEVELS = [
+      {
+        id: 1,
+        name: 'SEVİYE 1: GİMSAN MARKET REYONU',
+        subtitle: '330ml Klasik Soda ve Çiğ Köfte topla, bölüm sonundaki Yusuf\'a ulaş!',
+        theme: 'gimsan',
+        skyTop: '#0d2142',
+        skyBot: '#1d4075',
+        floorTop: '#e2e8f0',
+        floorBody: '#64748b',
+        platTop: '#38bdf8',
+        platBody: '#0284c7',
+        bgIcon1: 'soda',
+        bgIcon2: 'durum',
+        yusufQuote: 'Gel abi, Gimsan\'dan çıktık! Şimdi kahve molası zamanı!',
+        // Her iki modda 1 Checkpoint
+        checkpoints: [
+          { tx: 43, ty: 10 }
+        ],
+        map: buildLevelMap((m) => {
+          fillRow(m, 8, 9, 13, 3);
+          fillRow(m, 6, 15, 19, 3);
+          fillRow(m, 8, 22, 26, 1);
+
+          makePit(m, 30, 32);
+          fillRow(m, 7, 30, 33, 3);
+
+          fillRow(m, 8, 38, 42, 3);
+          fillRow(m, 6, 44, 49, 1);
+          fillRow(m, 8, 52, 56, 3);
+
+          makePit(m, 60, 62);
+          fillRow(m, 7, 65, 70, 3);
+        }),
+        enemies: [
+          { type: 'normal',  tx: 14, ty: 8 },
+          { type: 'normal',  tx: 25, ty: 8 },
+          { type: 'normal',  tx: 37, ty: 8 },
+          { type: 'fast',    tx: 47, ty: 4 },
+          { type: 'normal',  tx: 55, ty: 8 },
+          { type: 'jumping', tx: 67, ty: 8 },
+          { type: 'boss',    tx: 77, ty: 7, name: 'ZAMZUN ULTRA v1' }
+        ],
+        items: [
+          { type: 'coin',       tx: 10, ty: 7 },
+          { type: 'coin',       tx: 12, ty: 7, bonus: true },
+          { type: 'coin',       tx: 16, ty: 5 },
+          { type: 'soda',       tx: 18, ty: 5 },
+          { type: 'coin',       tx: 24, ty: 7, bonus: true },
+          { type: 'smartwatch', tx: 31, ty: 6, bonus: true },
+          { type: 'durum',      tx: 46, ty: 5 },
+          { type: 'coin',       tx: 48, ty: 5, bonus: true },
+          { type: 'soda',       tx: 54, ty: 7 },
+          { type: 'coin',       tx: 66, ty: 6 },
+          { type: 'headphones', tx: 68, ty: 6, bonus: true },
+          { type: 'soda',       tx: 72, ty: 9 }
+        ],
+        goalTx: 85
+      },
+      {
+        id: 2,
+        name: 'SEVİYE 2: STARBEANS KAHVE MOLASI',
+        subtitle: 'Latte kahve ile kafein hızını kap, Droid-Bot ve Zamzunları solla!',
+        theme: 'coffee',
+        skyTop: '#0d2922',
+        skyBot: '#184e3f',
+        floorTop: '#d6a874',
+        floorBody: '#7c4d25',
+        platTop: '#4ade80',
+        platBody: '#166534',
+        bgIcon1: 'latte',
+        bgIcon2: 'smartwatch',
+        yusufQuote: 'Abi latte çok iyi geldi! Sıradaki durak Burger Boss!',
+        // Her iki modda 1 Checkpoint
+        checkpoints: [
+          { tx: 39, ty: 10 }
+        ],
+        map: buildLevelMap((m) => {
+          fillRow(m, 8, 7, 10, 1);
+          makePit(m, 12, 14);
+          fillRow(m, 7, 15, 18, 3);
+          fillRow(m, 5, 20, 24, 3);
+
+          fillRow(m, 9, 27, 28, 4);
+          fillRow(m, 7, 26, 30, 3);
+
+          makePit(m, 34, 37);
+          fillRow(m, 8, 35, 36, 1);
+
+          fillRow(m, 6, 40, 44, 3);
+          makePit(m, 46, 49);
+          fillRow(m, 7, 47, 48, 3);
+
+          fillRow(m, 9, 54, 55, 4);
+          fillRow(m, 6, 53, 57, 3);
+
+          makePit(m, 61, 64);
+          fillRow(m, 8, 62, 63, 1);
+          fillRow(m, 7, 67, 71, 3);
+        }),
+        enemies: [
+          { type: 'normal',  tx: 10, ty: 6 },
+          { type: 'fast',    tx: 22, ty: 8 },
+          { type: 'jumping', tx: 31, ty: 8 },
+          { type: 'fast',    tx: 42, ty: 8 },
+          { type: 'jumping', tx: 52, ty: 8 },
+          { type: 'fast',    tx: 60, ty: 8 },
+          { type: 'normal',  tx: 69, ty: 8 },
+          { type: 'boss',    tx: 77, ty: 7, name: 'ZAMZUN ULTRA v2' }
+        ],
+        items: [
+          { type: 'coin',       tx: 8,  ty: 7 },
+          { type: 'latte',      tx: 16, ty: 6 },
+          { type: 'soda',       tx: 22, ty: 4 },
+          { type: 'coin',       tx: 28, ty: 6, bonus: true },
+          { type: 'smartwatch', tx: 35, ty: 7, bonus: true },
+          { type: 'durum',      tx: 42, ty: 5 },
+          { type: 'coin',       tx: 47, ty: 6, bonus: true },
+          { type: 'latte',      tx: 55, ty: 5 },
+          { type: 'headphones', tx: 62, ty: 7, bonus: true },
+          { type: 'soda',       tx: 70, ty: 6 },
+          { type: 'coin',       tx: 72, ty: 9, bonus: true }
+        ],
+        goalTx: 85
+      },
+      {
+        id: 3,
+        name: 'SEVİYE 3: BURGER BOSS DURAĞI',
+        subtitle: 'Kayan tepsi platformları, Taç Burger ve katlanan Z-Fuld telefonlar!',
+        theme: 'burger',
+        skyTop: '#2b1224',
+        skyBot: '#571c36',
+        floorTop: '#fbbf24',
+        floorBody: '#9a3412',
+        platTop: '#fb923c',
+        platBody: '#c2410c',
+        bgIcon1: 'burger',
+        bgIcon2: 'soda',
+        yusufQuote: 'Burgerleri gömdük abi! Şimdi Pear aksesuar koridoruna!',
+        // Story'de 1 Checkpoint (tx:50, ty:6), Pear Man'de 2 Checkpoint (tx:23 ve tx:50)
+        checkpoints: [
+          { tx: 23, ty: 10, pearManOnly: true },
+          { tx: 50, ty: 6 }
+        ],
+        map: buildLevelMap((m) => {
+          fillRow(m, 8, 8, 12, 1);
+          makePit(m, 14, 21);
+          fillRow(m, 8, 16, 18, 2);
+
+          fillRow(m, 7, 24, 28, 3);
+          fillRow(m, 5, 29, 33, 3);
+
+          makePit(m, 36, 44);
+          fillRow(m, 7, 38, 40, 2);
+
+          fillRow(m, 9, 48, 49, 4);
+          fillRow(m, 6, 47, 51, 3);
+
+          makePit(m, 55, 63);
+          fillRow(m, 8, 57, 59, 2);
+
+          fillRow(m, 7, 66, 70, 3);
+        }),
+        enemies: [
+          { type: 'fast',    tx: 11, ty: 6 },
+          { type: 'fold',    tx: 26, ty: 8 },
+          { type: 'jumping', tx: 33, ty: 8 },
+          { type: 'fold',    tx: 46, ty: 8 },
+          { type: 'fast',    tx: 53, ty: 8 },
+          { type: 'fold',    tx: 67, ty: 8 },
+          { type: 'jumping', tx: 71, ty: 8 },
+          { type: 'boss',    tx: 77, ty: 7, name: 'MEGA Z-FULD BOSS' }
+        ],
+        items: [
+          { type: 'coin',       tx: 9,  ty: 7 },
+          { type: 'coin',       tx: 17, ty: 6, bonus: true },
+          { type: 'burger',     tx: 26, ty: 6 },
+          { type: 'smartwatch', tx: 31, ty: 4, bonus: true },
+          { type: 'durum',      tx: 39, ty: 5 },
+          { type: 'coin',       tx: 49, ty: 5, bonus: true },
+          { type: 'latte',      tx: 58, ty: 6 },
+          { type: 'headphones', tx: 68, ty: 6, bonus: true },
+          { type: 'burger',     tx: 72, ty: 9, bonus: true }
+        ],
+        goalTx: 85
+      },
+      {
+        id: 4,
+        name: 'SEVİYE 4: PEAR EKOSİSTEM KORİDORU',
+        subtitle: 'Pear Watch ile ek süre, PearPods Pro ile kalkan kazan!',
+        theme: 'ecosystem',
+        skyTop: '#111633',
+        skyBot: '#1e2c5c',
+        floorTop: '#94a3b8',
+        floorBody: '#334155',
+        platTop: '#38bdf8',
+        platBody: '#0369a1',
+        bgIcon1: 'smartwatch',
+        bgIcon2: 'headphones',
+        yusufQuote: 'Son kapıdayız abi! İçeride iPear 18 Pro seni bekliyor!',
+        // Story'de 1 Checkpoint (tx:45, ty:7), Pear Man'de 2 Checkpoint (tx:24 ve tx:45)
+        checkpoints: [
+          { tx: 24, ty: 10, pearManOnly: true },
+          { tx: 45, ty: 7 }
+        ],
+        map: buildLevelMap((m) => {
+          fillRow(m, 8, 7, 10, 1);
+          fillRow(m, 6, 11, 14, 1);
+
+          makePit(m, 15, 23);
+          fillRow(m, 7, 17, 20, 3);
+
+          fillRow(m, 8, 26, 29, 1);
+          fillRow(m, 5, 28, 32, 3);
+
+          makePit(m, 31, 40);
+          fillRow(m, 8, 34, 36, 2);
+          fillRow(m, 5, 37, 39, 3);
+
+          fillRow(m, 9, 44, 45, 4);
+          fillRow(m, 7, 43, 47, 3);
+
+          makePit(m, 49, 58);
+          fillRow(m, 8, 50, 52, 1);
+          fillRow(m, 6, 54, 57, 2);
+
+          makePit(m, 62, 67);
+          fillRow(m, 7, 63, 66, 3);
+          fillRow(m, 6, 69, 72, 3);
+        }),
+        enemies: [
+          { type: 'fast',    tx: 9,  ty: 6 },
+          { type: 'fold',    tx: 18, ty: 5 },
+          { type: 'jumping', tx: 27, ty: 6 },
+          { type: 'fold',    tx: 42, ty: 8 },
+          { type: 'fast',    tx: 47, ty: 8 },
+          { type: 'jumping', tx: 51, ty: 6 },
+          { type: 'fold',    tx: 60, ty: 8 },
+          { type: 'fast',    tx: 70, ty: 8 },
+          { type: 'boss',    tx: 77, ty: 7, name: 'DEPO ZAMZUN ULTRA' }
+        ],
+        items: [
+          { type: 'coin',       tx: 8,  ty: 7 },
+          { type: 'smartwatch', tx: 12, ty: 5 },
+          { type: 'soda',       tx: 18, ty: 6 },
+          { type: 'headphones', tx: 30, ty: 4 },
+          { type: 'burger',     tx: 38, ty: 4 },
+          { type: 'coin',       tx: 45, ty: 6, bonus: true },
+          { type: 'latte',      tx: 55, ty: 4 },
+          { type: 'smartwatch', tx: 64, ty: 6, bonus: true },
+          { type: 'durum',      tx: 71, ty: 5 },
+          { type: 'headphones', tx: 73, ty: 9, bonus: true }
+        ],
+        goalTx: 85
+      },
+      {
+        id: 5,
+        name: 'SEVİYE 5: BÜYÜK FİNAL — iPEAR 18 PRO!',
+        subtitle: 'Dev Zamzun Ultra Boss\'u aş ve efsanevi iPear 18 Pro\'yu kap! (Checkpoint Yok!)',
+        theme: 'final',
+        skyTop: '#070a18',
+        skyBot: '#1c153a',
+        floorTop: '#e2e8f0',
+        floorBody: '#3f3f5f',
+        platTop: '#f43f5e',
+        platBody: '#9f1239',
+        bgIcon1: 'ipear18',
+        bgIcon2: 'headphones',
+        yusufQuote: 'Eee zatenn! iPear 18 Pro senin hakkındı abi!',
+        // Final bölümünde Checkpoint YOK!
+        checkpoints: [],
+        map: buildLevelMap((m) => {
+          fillRow(m, 8, 7, 11, 3);
+          makePit(m, 13, 19);
+          fillRow(m, 7, 14, 17, 2);
+
+          fillRow(m, 9, 22, 23, 4);
+          fillRow(m, 6, 21, 25, 3);
+
+          makePit(m, 27, 36);
+          fillRow(m, 8, 29, 31, 1);
+          fillRow(m, 6, 33, 35, 2);
+
+          fillRow(m, 9, 40, 41, 4);
+          fillRow(m, 7, 39, 43, 3);
+
+          makePit(m, 45, 55);
+          fillRow(m, 8, 46, 48, 2);
+          fillRow(m, 6, 51, 54, 3);
+
+          fillRow(m, 9, 59, 60, 4);
+          fillRow(m, 7, 58, 62, 3);
+
+          fillRow(m, 6, 68, 72, 3);
+          fillRow(m, 6, 77, 81, 3);
+        }),
+        enemies: [
+          { type: 'fast',    tx: 10, ty: 6 },
+          { type: 'fold',    tx: 24, ty: 8 },
+          { type: 'jumping', tx: 30, ty: 6 },
+          { type: 'fold',    tx: 38, ty: 8 },
+          { type: 'fast',    tx: 43, ty: 8 },
+          { type: 'jumping', tx: 52, ty: 4 },
+          { type: 'fold',    tx: 57, ty: 8 },
+          { type: 'fast',    tx: 64, ty: 8 },
+          { type: 'boss',    tx: 76, ty: 7, name: 'FINAL ZAMZUN S-ULTRA MAX', isFinal: true }
+        ],
+        items: [
+          { type: 'coin',       tx: 9,  ty: 7 },
+          { type: 'latte',      tx: 23, ty: 5 },
+          { type: 'smartwatch', tx: 30, ty: 7 },
+          { type: 'burger',     tx: 41, ty: 6 },
+          { type: 'coin',       tx: 52, ty: 5, bonus: true },
+          { type: 'headphones', tx: 60, ty: 6 },
+          { type: 'durum',      tx: 70, ty: 5 },
+          { type: 'soda',       tx: 79, ty: 5 },
+          { type: 'smartwatch', tx: 75, ty: 5, bonus: true }
+        ],
+        goalTx: 85,
+        isFinalLevel: true
+      }
+    ];
+
+    // ============================================================
+    // 4. AYARLAR, KALICI KAYIT VE SES MOTORU (WEB AUDIO + SESLER)
+    // ============================================================
+    function loadSavedSetting(key, fallback) {
+      try {
+        const v = localStorage.getItem(key);
+        return v !== null ? v : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function saveSetting(key, val) {
+      try { localStorage.setItem(key, String(val)); } catch (e) {}
+    }
+
+    const settings = {
+      volume: Math.max(0, Math.min(100, parseInt(loadSavedSetting('saq_vol', '85'), 10) || 85)),
+      muted: loadSavedSetting('saq_muted', 'false') === 'true',
+      voiceMode: loadSavedSetting('saq_voicemode', 'audio') === 'dialogue' ? 'dialogue' : 'audio'
+    };
+
+    const AudioEngine = {
+      ctx: null,
+      musicTimer: null,
+      step: 0,
+      voiceAudioMap: {},
+      currentVoiceAudio: null,
+      voiceDuckUntil: 0,
+      voicesLoaded: false,
+
+      getGainScale() {
+        return settings.muted ? 0 : (settings.volume / 100);
+      },
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        this.preloadVoices();
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+
+      preloadVoices() {
+        if (this.voicesLoaded) return;
+        this.voicesLoaded = true;
+        for (const [key, item] of Object.entries(VOICE_CLIPS)) {
+          try {
+            const a = new Audio(item.src);
+            a.preload = 'auto';
+            a.volume = this.getGainScale();
+            this.voiceAudioMap[key] = a;
+          } catch (e) {}
+        }
+      },
+
+      syncVolume() {
+        const vol = this.getGainScale();
+        for (const a of Object.values(this.voiceAudioMap)) {
+          try { a.volume = vol; } catch (e) {}
+        }
+        if (this.currentVoiceAudio) {
+          try {
+            this.currentVoiceAudio.volume = vol;
+            if (settings.muted) this.currentVoiceAudio.pause();
+          } catch (e) {}
+        }
+      },
+
+      toggleMute() {
+        settings.muted = !settings.muted;
+        saveSetting('saq_muted', settings.muted);
+        this.syncVolume();
+        if (settings.muted) this.stopMusic();
+        else if (game.state === 'PLAYING' || game.state === 'INTRO') this.startMusic();
+        syncHomeUI();
+      },
+
+      playVoiceClip(clipKey) {
+        if (settings.muted || settings.volume <= 0) return;
+        const def = VOICE_CLIPS[clipKey];
+        if (!def) return;
+        this.preloadVoices();
+        try {
+          if (this.currentVoiceAudio) {
+            this.currentVoiceAudio.pause();
+            this.currentVoiceAudio.currentTime = 0;
+          }
+          const audio = this.voiceAudioMap[clipKey] || new Audio(def.src);
+          this.voiceAudioMap[clipKey] = audio;
+          audio.currentTime = 0;
+          audio.volume = this.getGainScale();
+          this.currentVoiceAudio = audio;
+          this.voiceDuckUntil = performance.now() + 3400;
+          const p = audio.play();
+          if (p && p.catch) p.catch(() => {});
+        } catch (e) {}
+      },
+
+      tone(freq, dur, type = 'square', vol = 0.11, slideTo = null, delay = 0) {
+        const scale = this.getGainScale();
+        if (scale <= 0 || !this.ctx) return;
+        try {
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideTo !== null) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + dur);
+          }
+          const finalVol = Math.max(0.001, vol * scale);
+          gain.gain.setValueAtTime(finalVol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.01);
+        } catch (e) {}
+      },
+
+      sfxDialogueBlip(mood = 'success') {
+        const notes = mood === 'hurt'
+          ? [320, 260, 220, 180]
+          : [520, 660, 780, 920];
+        notes.forEach((f, i) => this.tone(f, 0.055, 'square', 0.09, null, i * 0.048));
+      },
+
+      sfxCheckpoint() {
+        const notes = [587.33, 739.99, 880.0, 1174.66];
+        notes.forEach((f, i) => this.tone(f, 0.09, 'triangle', 0.13, null, i * 0.06));
+      },
+
+      sfxJump() { this.tone(240, 0.14, 'square', 0.09, 600); },
+      sfxStomp() {
+        this.tone(360, 0.08, 'square', 0.13, 110);
+        this.tone(540, 0.11, 'triangle', 0.12, 820, 0.06);
+      },
+      sfxHurt() {
+        this.tone(190, 0.18, 'sawtooth', 0.15, 65);
+        this.tone(130, 0.22, 'square', 0.12, 50, 0.08);
+      },
+      sfxShieldBlock() {
+        this.tone(740, 0.09, 'triangle', 0.14, 1120);
+        this.tone(980, 0.14, 'sine', 0.12, 620, 0.07);
+      },
+      sfxCoin() {
+        this.tone(987.77, 0.07, 'square', 0.08);
+        this.tone(1318.5, 0.15, 'square', 0.08, null, 0.07);
+      },
+      sfxHeal() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((n, i) =>
+          this.tone(n, 0.09, 'triangle', 0.12, null, i * 0.055)
+        );
+      },
+      sfxBossShoot() { this.tone(480, 0.12, 'sawtooth', 0.09, 140); },
+      sfxLevelClear() {
+        [
+          [523.25, 0.12, 0.00], [659.25, 0.12, 0.12], [783.99, 0.12, 0.24],
+          [1046.5, 0.26, 0.36], [783.99, 0.12, 0.64], [1046.5, 0.45, 0.78]
+        ].forEach(([f, d, t]) => this.tone(f, d, 'square', 0.12, null, t));
+      },
+      sfxGameOver() {
+        [
+          [392.00, 0.18, 0.00], [369.99, 0.18, 0.20],
+          [349.23, 0.18, 0.40], [329.63, 0.45, 0.60]
+        ].forEach(([f, d, t]) => this.tone(f, d, 'sawtooth', 0.12, null, t));
+      },
+
+      startMusic() {
+        this.stopMusic();
+        if (settings.muted) return;
+        const leadNotes = [
+          330, 0, 392, 440, 523, 440, 392, 330,
+          294, 330, 392, 330, 262, 0, 294, 0,
+          330, 0, 392, 440, 587, 523, 440, 392,
+          440, 392, 330, 294, 262, 0, 196, 0
+        ];
+        const bassNotes = [
+          131, 131, 165, 165, 175, 175, 131, 131,
+          147, 147, 110, 110, 131, 131, 147, 147
+        ];
+        this.musicTimer = setInterval(() => {
+          if (settings.muted || !this.ctx || game.state !== 'PLAYING') return;
+          const l = leadNotes[this.step % leadNotes.length];
+          const b = bassNotes[Math.floor(this.step / 2) % bassNotes.length];
+          const duck = (performance.now() < (this.voiceDuckUntil || 0)) ? 0.22 : 1.0;
+          if (l > 0) this.tone(l, 0.11, 'square', 0.032 * duck);
+          if (this.step % 2 === 0 && b > 0) this.tone(b, 0.18, 'triangle', 0.045 * duck);
+          this.step++;
+        }, 150);
+      },
+
+      stopMusic() {
+        if (this.musicTimer) {
+          clearInterval(this.musicTimer);
+          this.musicTimer = null;
+        }
+      }
+    };
+
+    // ============================================================
+    // 5. 4K RETINA CANVAS VE OYUN DURUMU
+    // ============================================================
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const homeScreenEl = document.getElementById('homeScreen');
+    const mobileControlsEl = document.getElementById('mobileControls');
+    let currentDPR = 1;
+
+    function isTouchDevice() {
+      return window.matchMedia('(hover: none) and (pointer: coarse)').matches || window.innerWidth <= 860;
+    }
+
+    function resizeCanvas() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const aspect = W / H;
+      let cw = vw;
+      let ch = vw / aspect;
+      if (ch > vh) {
+        ch = vh;
+        cw = vh * aspect;
+      }
+      currentDPR = Math.min(window.devicePixelRatio || 2, 3);
+      canvas.width = Math.round(W * currentDPR);
+      canvas.height = Math.round(H * currentDPR);
+      canvas.style.width = `${Math.floor(cw)}px`;
+      canvas.style.height = `${Math.floor(ch)}px`;
+      ctx.setTransform(currentDPR, 0, 0, currentDPR, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function loadHighScore() {
+      return parseInt(loadSavedSetting('saq_highscore', '0'), 10) || 0;
+    }
+    function saveHighScore(score) {
+      saveSetting('saq_highscore', score);
+      syncHomeUI();
+    }
+
+    const game = {
+      state: 'TITLE', // TITLE | INTRO | PLAYING | PAUSED | LEVEL_CLEAR | GAME_OVER | VICTORY
+      difficultyIdx: parseInt(loadSavedSetting('saq_diff', '1'), 10) === 0 ? 0 : 1,
+      levelIdx: 0,
+      score: 0,
+      highScore: loadHighScore(),
+      lives: START_LIVES,
+      timeLeft: 120,
+      timeAccum: 0,
+      frameCount: 0,
+      camX: 0,
+      camY: 0,
+      shakeTimer: 0,
+      levelClearBonus: 0,
+      gameOverReason: '',
+      stateTimer: 0,
+      speechBubble: null,
+      topDialogue: null,
+      checkpoints: [],
+      activeCheckpoint: null, // { x, y } — doğuş noktası
+      particles: [],
+      popups: [],
+      projectiles: [],
+      movingPlatforms: [],
+      enemies: [],
+      items: [],
+      goal: null,
+      map: []
+    };
+
+    const player = {
+      x: 136,
+      y: -120,
+      vx: 0,
+      vy: 0,
+      w: 52,
+      h: 96,
+      facing: 1,
+      onGround: false,
+      coyoteTimer: 0,
+      jumpBuffer: 0,
+      hp: MAX_HP,
+      invulnTimer: 0,
+      speedBoostTimer: 0,
+      hasShield: false,
+      animTimer: 0,
+      dead: false,
+      introDone: false,
+      platformRef: null
+    };
+
+    // Sesli veya Üst Yorum Kutusu (Diyalog) Tetikleyici
+    function triggerDialogue(clipKey, mood = 'success', customText = null) {
+      const def = VOICE_CLIPS[clipKey];
+      const text = customText || (def ? def.text : '');
+      if (!text) return;
+
+      if (settings.voiceMode === 'dialogue') {
+        AudioEngine.sfxDialogueBlip(mood);
+        game.topDialogue = { text, mood, timer: 220, maxTimer: 220 };
+        game.speechBubble = null;
+      } else {
+        if (def) AudioEngine.playVoiceClip(clipKey);
+        game.speechBubble = { text, type: mood, timer: 185, maxTimer: 185 };
+        game.topDialogue = { text, mood, timer: 185, maxTimer: 185 };
+      }
+    }
+
+    function setScreenState(newState) {
+      game.state = newState;
+      game.stateTimer = 0;
+      if (newState === 'TITLE') {
+        homeScreenEl.classList.remove('hidden');
+        mobileControlsEl.classList.remove('visible');
+        AudioEngine.stopMusic();
+        syncHomeUI();
+      } else {
+        homeScreenEl.classList.add('hidden');
+        if (isTouchDevice() && (newState === 'PLAYING' || newState === 'INTRO')) {
+          mobileControlsEl.classList.add('visible');
+        } else {
+          mobileControlsEl.classList.remove('visible');
+        }
+      }
+    }
+
+    // ============================================================
+    // 6. ANASAYFA UI, MODALLAR VE GÜVENLİ SKOR TABLOSU (XSS-FREE)
+    // ============================================================
+    function syncHomeUI() {
+      const hs = game.highScore;
+      const homeHs = document.getElementById('homeHighScore');
+      if (homeHs) homeHs.textContent = String(hs);
+
+      const lbBest = document.getElementById('lbPersonalBest');
+      if (lbBest) lbBest.textContent = String(hs);
+
+      document.querySelectorAll('.diff-card').forEach((card) => {
+        const idx = parseInt(card.dataset.diff, 10);
+        card.classList.toggle('active', idx === game.difficultyIdx);
+      });
+
+      const volSlider = document.getElementById('volumeSlider');
+      const volValue = document.getElementById('volumeValue');
+      const muteBtn = document.getElementById('muteToggleBtn');
+      if (volSlider) volSlider.value = String(settings.volume);
+      if (volValue) volValue.textContent = `${settings.volume}%`;
+      if (muteBtn) {
+        muteBtn.textContent = settings.muted ? '🔇 Kapalı' : '🔊 Açık';
+        muteBtn.setAttribute('aria-pressed', String(settings.muted));
+      }
+
+      const voiceBtn = document.getElementById('voiceModeBtn');
+      const voiceHint = document.getElementById('voiceModeHint');
+      if (voiceBtn) {
+        const isDialogue = settings.voiceMode === 'dialogue';
+        voiceBtn.textContent = isDialogue
+          ? '💬 Diyalog Olarak Göster (Açık)'
+          : '🔊 Sesli Konuşma (Açık)';
+        voiceBtn.setAttribute('aria-pressed', String(isDialogue));
+        if (voiceHint) {
+          voiceHint.textContent = isDialogue
+            ? 'Aktif: Sesli replikler kapatıldı; diyaloglar ekranın üstünde efekt sesiyle yorum kutusunda görünür.'
+            : 'Aktif: Mustafa\'nın gerçek ses kayıtları çalar. Tıklayarak üst yorum kutusu moduna geçebilirsin.';
+        }
+      }
+
+      // Skor Tablosu — XSS güvenliği için tamamen createElement + textContent ile oluşturulur
+      const tbody = document.getElementById('leaderboardBody');
+      if (tbody) {
+        if (tbody.replaceChildren) tbody.replaceChildren();
+        LEADERBOARD_DATA.forEach((row, i) => {
+          const tr = document.createElement('tr');
+
+          const tdRank = document.createElement('td');
+          tdRank.textContent = String(i + 1);
+
+          const tdName = document.createElement('td');
+          const strongName = document.createElement('strong');
+          strongName.textContent = String(row.name);
+          tdName.appendChild(strongName);
+
+          const tdMode = document.createElement('td');
+          tdMode.textContent = String(row.mode);
+
+          const tdScore = document.createElement('td');
+          tdScore.style.color = '#fde047';
+          tdScore.style.fontWeight = 'bold';
+          tdScore.textContent = String(row.score);
+
+          tr.appendChild(tdRank);
+          tr.appendChild(tdName);
+          tr.appendChild(tdMode);
+          tr.appendChild(tdScore);
+          tbody.appendChild(tr);
+        });
+      }
+
+      // GitHub Issue üzerinden rekor paylaşımı bağlantısı
+      const ghLink = document.getElementById('sendScoreGithubLink');
+      if (ghLink) {
+        const diffName = DIFFICULTIES[game.difficultyIdx].name;
+        const issueTitle = encodeURIComponent(`🏆 Yeni Rekor Bildirimi: ${hs} Puan (${diffName})`);
+        const issueBody = encodeURIComponent(
+          `### Oyuncu Bilgileri\n- **Takma Ad / İsim:** \n- **Zorluk Modu:** ${diffName}\n- **En Yüksek Skor:** ${hs}\n\n### Kanıt\n*(Lütfen oyun sonu ekran görüntünüzü bu alana sürükleyip bırakın)*`
+        );
+        ghLink.href = `${GITHUB_REPO_URL}/issues/new?title=${issueTitle}&body=${issueBody}`;
+      }
+    }
+
+    document.querySelectorAll('.diff-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        AudioEngine.init();
+        game.difficultyIdx = parseInt(card.dataset.diff, 10);
+        saveSetting('saq_diff', game.difficultyIdx);
+        AudioEngine.sfxCoin();
+        syncHomeUI();
+      });
+    });
+
+    document.getElementById('volumeSlider').addEventListener('input', (e) => {
+      AudioEngine.init();
+      settings.volume = parseInt(e.target.value, 10);
+      if (settings.volume > 0 && settings.muted) settings.muted = false;
+      saveSetting('saq_vol', settings.volume);
+      saveSetting('saq_muted', settings.muted);
+      AudioEngine.syncVolume();
+      syncHomeUI();
+    });
+
+    document.getElementById('muteToggleBtn').addEventListener('click', () => {
+      AudioEngine.init();
+      AudioEngine.toggleMute();
+    });
+
+    document.getElementById('voiceModeBtn').addEventListener('click', () => {
+      AudioEngine.init();
+      settings.voiceMode = settings.voiceMode === 'audio' ? 'dialogue' : 'audio';
+      saveSetting('saq_voicemode', settings.voiceMode);
+      AudioEngine.sfxDialogueBlip('success');
+      syncHomeUI();
+    });
+
+    document.getElementById('startGameBtn').addEventListener('click', () => {
+      AudioEngine.init();
+      startNewGame();
+    });
+
+    document.getElementById('openHowToBtn').addEventListener('click', () => {
+      document.getElementById('howToPlayDialog').showModal();
+    });
+    document.getElementById('openLoreBtn').addEventListener('click', () => {
+      document.getElementById('mustafaLoreDialog').showModal();
+    });
+    document.getElementById('openLeaderboardBtn').addEventListener('click', () => {
+      syncHomeUI();
+      document.getElementById('leaderboardDialog').showModal();
+    });
+
+    // Modern Web Guidance: Safari için <dialog closedby="any"> dışarı tıklama yedeği
+    if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutsideDialog = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => { pressedOutside = isOutsideDialog(e, dialog); });
+        dialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && isOutsideDialog(e, dialog)) dialog.close();
+        });
+      });
+    }
+
+    // ============================================================
+    // 7. KLAVYE VE MOBİL DOKUNMATİK KONTROLLERİ
+    // ============================================================
+    const keys = { left: false, right: false, jump: false, jumpJustPressed: false };
+
+    function isAnyDialogOpen() {
+      return !!document.querySelector('dialog[open]');
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isAnyDialogOpen()) return;
+
+      AudioEngine.init();
+      const code = e.code;
+
+      if (code === 'ArrowLeft' || code === 'KeyA') keys.left = true;
+      if (code === 'ArrowRight' || code === 'KeyD') keys.right = true;
+      if (code === 'Space' || code === 'ArrowUp' || code === 'KeyW') {
+        if (game.state === 'PLAYING' || game.state === 'INTRO') e.preventDefault();
+        if (!keys.jump) keys.jumpJustPressed = true;
+        keys.jump = true;
+      }
+
+      if (code === 'KeyM') {
+        AudioEngine.toggleMute();
+        return;
+      }
+
+      if (code === 'KeyP') {
+        if (game.state === 'PLAYING') setScreenState('PAUSED');
+        else if (game.state === 'PAUSED') setScreenState('PLAYING');
+        return;
+      }
+
+      const isEnter = (code === 'Enter' || code === 'NumpadEnter');
+
+      if (game.state === 'TITLE') {
+        if (code === 'ArrowLeft' || code === 'KeyA' || code === 'Digit1') {
+          game.difficultyIdx = 0;
+          saveSetting('saq_diff', 0);
+          AudioEngine.sfxCoin();
+          syncHomeUI();
+        } else if (code === 'ArrowRight' || code === 'KeyD' || code === 'Digit2') {
+          game.difficultyIdx = 1;
+          saveSetting('saq_diff', 1);
+          AudioEngine.sfxCoin();
+          syncHomeUI();
+        } else if (isEnter) {
+          e.preventDefault();
+          startNewGame();
+        }
+      } else if (game.state === 'LEVEL_CLEAR') {
+        if (isEnter && game.stateTimer > 15) {
+          e.preventDefault();
+          advanceNextLevel();
+        }
+      } else if (game.state === 'GAME_OVER' || game.state === 'VICTORY') {
+        if (isEnter && game.stateTimer > 15) {
+          e.preventDefault();
+          setScreenState('TITLE');
+        }
+      } else if (game.state === 'PAUSED' && isEnter) {
+        e.preventDefault();
+        setScreenState('PLAYING');
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      const code = e.code;
+      if (code === 'ArrowLeft' || code === 'KeyA') keys.left = false;
+      if (code === 'ArrowRight' || code === 'KeyD') keys.right = false;
+      if (code === 'Space' || code === 'ArrowUp' || code === 'KeyW') keys.jump = false;
+    });
+
+    function bindTouchButton(id, keyName) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const press = (ev) => {
+        ev.preventDefault();
+        AudioEngine.init();
+        el.classList.add('active');
+        if (keyName === 'jump' && !keys.jump) keys.jumpJustPressed = true;
+        keys[keyName] = true;
+      };
+      const release = (ev) => {
+        ev.preventDefault();
+        el.classList.remove('active');
+        keys[keyName] = false;
+      };
+      el.addEventListener('touchstart', press, { passive: false });
+      el.addEventListener('touchend', release, { passive: false });
+      el.addEventListener('touchcancel', release, { passive: false });
+      el.addEventListener('mousedown', press);
+      el.addEventListener('mouseup', release);
+      el.addEventListener('mouseleave', release);
+    }
+    bindTouchButton('leftBtn', 'left');
+    bindTouchButton('rightBtn', 'right');
+    bindTouchButton('jumpBtn', 'jump');
+
+    const pauseBtnMobile = document.getElementById('pauseBtnMobile');
+    if (pauseBtnMobile) {
+      pauseBtnMobile.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        AudioEngine.init();
+        if (game.state === 'PLAYING') setScreenState('PAUSED');
+        else if (game.state === 'PAUSED') setScreenState('PLAYING');
+      }, { passive: false });
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (game.state === 'TITLE') return;
+      AudioEngine.init();
+      const rect = canvas.getBoundingClientRect();
+      const cx = ((e.clientX - rect.left) / rect.width) * W;
+      const cy = ((e.clientY - rect.top) / rect.height) * H;
+
+      if (game.state === 'PAUSED') {
+        if (cx >= 410 && cx <= 870 && cy >= 378 && cy <= 432) {
+          settings.voiceMode = settings.voiceMode === 'audio' ? 'dialogue' : 'audio';
+          saveSetting('saq_voicemode', settings.voiceMode);
+          AudioEngine.sfxDialogueBlip('success');
+          syncHomeUI();
+          return;
+        }
+        if (cx >= 410 && cx <= 630 && cy >= 455 && cy <= 515) {
+          setScreenState('PLAYING');
+          return;
+        }
+        if (cx >= 650 && cx <= 870 && cy >= 455 && cy <= 515) {
+          setScreenState('TITLE');
+          return;
+        }
+      } else if (game.state === 'LEVEL_CLEAR' && game.stateTimer > 20) {
+        if (cx >= 360 && cx <= 920 && cy >= 485 && cy <= 550) {
+          advanceNextLevel();
+        }
+      } else if ((game.state === 'GAME_OVER' || game.state === 'VICTORY') && game.stateTimer > 20) {
+        if (cx >= 360 && cx <= 920 && cy >= 530 && cy <= 645) {
+          setScreenState('TITLE');
+        }
+      }
+    });
+
+    // ============================================================
+    // 8. SEVİYE YÜKLEME, CHECKPOINT VE SÜREYİ KORUYAN YENİDEN DOĞUŞ
+    // ============================================================
+    function startNewGame() {
+      game.score = 0;
+      game.lives = START_LIVES;
+      game.levelIdx = 0;
+      game.gameOverReason = '';
+      loadLevel(0, true);
+      AudioEngine.startMusic();
+    }
+
+    function loadLevel(idx, playIntro = true) {
+      const lvl = LEVELS[idx];
+      const diff = DIFFICULTIES[game.difficultyIdx];
+
+      game.levelIdx = idx;
+      game.timeLeft = diff.levelTimes[idx] || 100;
+      game.timeAccum = 0;
+      game.activeCheckpoint = null;
+      game.particles = [];
+      game.popups = [];
+      game.projectiles = [];
+      game.movingPlatforms = [];
+      game.speechBubble = null;
+      game.topDialogue = null;
+
+      // Zorluk moduna göre bölüm checkpoint noktalarını oluştur
+      game.checkpoints = (lvl.checkpoints || [])
+        .filter(cp => !cp.pearManOnly || diff.id === 'pearman')
+        .map(cp => ({
+          x: cp.tx * TILE + 12,
+          y: cp.ty * TILE - 84,
+          w: 40,
+          h: 84,
+          spawnX: cp.tx * TILE + 6,
+          spawnY: cp.ty * TILE - player.h - 4,
+          activated: false
+        }));
+
+      game.map = lvl.map.map(row => row.slice());
+      for (let r = 0; r < game.map.length; r++) {
+        for (let c = 0; c < game.map[r].length; c++) {
+          if (game.map[r][c] === 2) {
+            let wTiles = 1;
+            while (c + wTiles < game.map[r].length && game.map[r][c + wTiles] === 2) {
+              game.map[r][c + wTiles] = 0;
+              wTiles++;
+            }
+            game.map[r][c] = 0;
+            const startX = c * TILE;
+            game.movingPlatforms.push({
+              x: startX,
+              y: r * TILE,
+              w: wTiles * TILE,
+              h: 28,
+              minX: startX - 96,
+              maxX: startX + 144,
+              vx: 3.0 * diff.speedMult
+            });
+          }
+        }
+      }
+
+      player.x = 136;
+      player.y = playIntro ? -110 : (10 * TILE - player.h - 4);
+      player.vx = 0;
+      player.vy = 0;
+      player.facing = 1;
+      player.onGround = false;
+      player.coyoteTimer = 0;
+      player.jumpBuffer = 0;
+      player.hp = MAX_HP;
+      player.invulnTimer = 0;
+      player.speedBoostTimer = 0;
+      player.hasShield = false;
+      player.dead = false;
+      player.introDone = !playIntro;
+      player.platformRef = null;
+
+      game.enemies = lvl.enemies.map(e => {
+        const isBoss = e.type === 'boss';
+        const isFold = e.type === 'fold';
+        const w = isBoss ? 104 : (isFold ? 68 : 54);
+        const h = isBoss ? 136 : 84;
+        const spawnY = 10 * TILE - h;
+        const maxHp = isBoss
+          ? (e.isFinal ? diff.enemyHp.finalBoss : diff.enemyHp.boss)
+          : (diff.enemyHp[e.type] || diff.enemyHp.normal);
+        return {
+          type: e.type,
+          name: e.name || 'ZAMZUN',
+          isFinal: !!e.isFinal,
+          x: e.tx * TILE,
+          y: Math.min(e.ty * TILE, spawnY),
+          vx: (e.type === 'fast' ? -4.4 : -2.5) * diff.speedMult,
+          vy: 0,
+          w,
+          h,
+          hp: maxHp,
+          maxHp,
+          dir: -1,
+          onGround: false,
+          timer: Math.floor(Math.random() * 60),
+          folded: false,
+          hurtTimer: 0,
+          alive: true
+        };
+      });
+
+      game.items = lvl.items
+        .filter(it => diff.spawnBonusItems || !it.bonus)
+        .map(it => {
+          const sizeMap = {
+            coin:       { w: 36, h: 36 },
+            soda:       { w: 44, h: 60 },
+            durum:      { w: 50, h: 62 },
+            latte:      { w: 48, h: 64 },
+            burger:     { w: 56, h: 56 },
+            smartwatch: { w: 48, h: 56 },
+            headphones: { w: 52, h: 48 }
+          };
+          const sz = sizeMap[it.type] || { w: 44, h: 44 };
+          return {
+            type: it.type,
+            x: it.tx * TILE + 8,
+            y: it.ty * TILE + 4,
+            w: sz.w,
+            h: sz.h,
+            collected: false,
+            bobOffset: Math.random() * Math.PI * 2
+          };
+        });
+
+      const isFinal = !!lvl.isFinalLevel;
+      const goalW = isFinal ? 84 : 68;
+      const goalH = isFinal ? 114 : 108;
+      game.goal = {
+        kind: isFinal ? 'ipear18' : 'yusuf',
+        x: lvl.goalTx * TILE,
+        y: isFinal ? (10 * TILE - goalH - 22) : (10 * TILE - goalH),
+        w: goalW,
+        h: goalH,
+        reached: false
+      };
+
+      game.camX = 0;
+      game.camY = 32;
+      setScreenState(playIntro ? 'INTRO' : 'PLAYING');
+    }
+
+    // Ölüm sonrası SÜREYİ SIFIRLAMADAN son Checkpoint (veya bölüm başı) noktasında doğuş
+    function respawnAtCheckpoint() {
+      if (game.state !== 'PLAYING' && game.state !== 'INTRO') return;
+      if (game.timeLeft <= 0) return;
+
+      const spawnX = game.activeCheckpoint ? game.activeCheckpoint.x : 136;
+      const spawnY = game.activeCheckpoint ? game.activeCheckpoint.y : (10 * TILE - player.h - 4);
+
+      player.x = spawnX;
+      player.y = spawnY;
+      player.vx = 0;
+      player.vy = 0;
+      player.facing = 1;
+      player.onGround = false;
+      player.coyoteTimer = 0;
+      player.jumpBuffer = 0;
+      player.hp = MAX_HP;
+      player.invulnTimer = 90; // 1.5 saniye güvenli doğuş dokunulmazlığı
+      player.speedBoostTimer = 0;
+      player.hasShield = false;
+      player.dead = false;
+      player.platformRef = null;
+
+      // Havadaki düşman mermilerini temizle (doğar doğmaz vurulmamak için)
+      game.projectiles = [];
+
+      const mapPixelW = game.map[0].length * TILE;
+      const mapPixelH = game.map.length * TILE;
+      game.camX = Math.max(0, Math.min(mapPixelW - W, player.x - W * 0.35));
+      game.camY = Math.max(0, Math.min(mapPixelH - H, player.y - H * 0.55));
+
+      addParticles(player.x + player.w / 2, player.y + player.h / 2, '#38bdf8', 14);
+      addPopup(
+        player.x + 12,
+        player.y - 18,
+        game.activeCheckpoint ? 'CHECKPOINT\'TEN DEVAM!' : 'BAŞTAN DEVAM!',
+        '#38bdf8'
+      );
+    }
+
+    // ============================================================
+    // 9. FİZİK, AABB ÇARPIŞMA VE CAN/OYUN BİTİŞ SİSTEMİ
+    // ============================================================
+    function aabb(a, b) {
+      return (
+        a.x < b.x + b.w &&
+        a.x + a.w > b.x &&
+        a.y < b.y + b.h &&
+        a.y + a.h > b.y
+      );
+    }
+
+    function getTileAt(r, c) {
+      if (r < 0) return 0;
+      if (r >= game.map.length) return 0;
+      if (c < 0 || c >= game.map[0].length) return 1;
+      return game.map[r][c];
+    }
+
+    function addPopup(x, y, text, color = '#ffffff') {
+      game.popups.push({ x, y, text, color, life: 54 });
+    }
+
+    function addParticles(x, y, color, count = 12) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
+        const spd = 2.5 + Math.random() * 7.5;
+        game.particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * spd,
+          vy: Math.sin(angle) * spd - 2.5,
+          color,
+          size: 4 + Math.random() * 5,
+          life: 20 + Math.floor(Math.random() * 16)
+        });
+      }
+    }
+
+    function moveEntityWithTileMap(ent, allowOneWay = true) {
+      ent.x += ent.vx;
+      const leftTile = Math.floor(ent.x / TILE);
+      const rightTile = Math.floor((ent.x + ent.w - 0.01) / TILE);
+      const topTile = Math.floor(ent.y / TILE);
+      const bottomTile = Math.floor((ent.y + ent.h - 0.01) / TILE);
+
+      for (let r = topTile; r <= bottomTile; r++) {
+        for (let c = leftTile; c <= rightTile; c++) {
+          if (getTileAt(r, c) === 1) {
+            if (ent.vx > 0) {
+              ent.x = c * TILE - ent.w;
+              ent.vx = 0;
+            } else if (ent.vx < 0) {
+              ent.x = (c + 1) * TILE;
+              ent.vx = 0;
+            }
+          }
+        }
+      }
+
+      const prevBottom = ent.y + ent.h;
+      ent.y += ent.vy;
+      ent.onGround = false;
+
+      const lTile = Math.floor(ent.x / TILE);
+      const rTile = Math.floor((ent.x + ent.w - 0.01) / TILE);
+      const tTile = Math.floor(ent.y / TILE);
+      const bTile = Math.floor((ent.y + ent.h - 0.01) / TILE);
+
+      for (let r = tTile; r <= bTile; r++) {
+        for (let c = lTile; c <= rTile; c++) {
+          const t = getTileAt(r, c);
+          if (t === 1) {
+            if (ent.vy > 0) {
+              ent.y = r * TILE - ent.h;
+              ent.vy = 0;
+              ent.onGround = true;
+            } else if (ent.vy < 0) {
+              ent.y = (r + 1) * TILE;
+              ent.vy = 0;
+            }
+          } else if (t === 3 && allowOneWay && ent.vy >= 0) {
+            const platTopY = r * TILE;
+            if (prevBottom <= platTopY + 14) {
+              ent.y = platTopY - ent.h;
+              ent.vy = 0;
+              ent.onGround = true;
+            }
+          }
+        }
+      }
+    }
+
+    function triggerGameOver(reasonText) {
+      game.gameOverReason = reasonText;
+      player.dead = true;
+      AudioEngine.stopMusic();
+      AudioEngine.sfxGameOver();
+      triggerDialogue('gameover', 'hurt');
+      setScreenState('GAME_OVER');
+    }
+
+    function damagePlayer(rawAmount) {
+      if (player.invulnTimer > 0 || player.dead) return;
+
+      // PearPods Pro Gürültü Engelleme Kalkanı aktifse ilk darbeyi hasarsız emer
+      if (player.hasShield) {
+        player.hasShield = false;
+        player.invulnTimer = 50;
+        player.vy = -12.0;
+        AudioEngine.sfxShieldBlock();
+        addPopup(player.x, player.y - 24, 'ANC KALKAN KORUDU!', '#38bdf8');
+        addParticles(player.x + player.w / 2, player.y + player.h / 2, '#38bdf8', 18);
+        return;
+      }
+
+      const diff = DIFFICULTIES[game.difficultyIdx];
+      const dmg = typeof rawAmount === 'number' ? rawAmount : diff.enemyDmg;
+      player.hp = Math.max(0, player.hp - dmg);
+      player.invulnTimer = 60;
+      player.vy = -13.5;
+      player.vx = -player.facing * 7.0;
+      game.shakeTimer = 18;
+      AudioEngine.sfxHurt();
+      addPopup(player.x, player.y - 24, `-${dmg} HP`, '#ff4757');
+      addParticles(player.x + player.w / 2, player.y + player.h / 2, '#ff3333', 16);
+
+      if (player.hp <= 0) {
+        loseLife('CANIN TÜKENDİ! ZAMZUN ORDUSU SENİ YAKALADI!');
+      } else {
+        const key = HURT_KEYS[hurtClipIdx++ % HURT_KEYS.length];
+        triggerDialogue(key, 'hurt');
+      }
+    }
+
+    function loseLife(reasonText = 'BOŞLUĞA DÜŞTÜN!') {
+      if (player.dead) return;
+      player.dead = true;
+      game.lives--;
+      game.shakeTimer = 24;
+      addParticles(player.x + player.w / 2, player.y + player.h / 2, '#ff2222', 24);
+
+      if (game.lives <= 0) {
+        triggerGameOver(reasonText);
+      } else {
+        AudioEngine.sfxHurt();
+        const key = HURT_KEYS[hurtClipIdx++ % HURT_KEYS.length];
+        triggerDialogue(key, 'hurt');
+        // Süre yenilenmeden Checkpoint (veya başlangıç) noktasında yeniden doğ
+        setTimeout(() => {
+          respawnAtCheckpoint();
+        }, 850);
+      }
+    }
+
+    // ============================================================
+    // 10. OYUN GÜNCELLEME DÖNGÜSÜ (UPDATE & DÜŞMAN AI)
+    // ============================================================
+    function updateIntro() {
+      game.stateTimer++;
+      player.vy = Math.min(MAX_FALL, player.vy + GRAVITY * 0.85);
+      moveEntityWithTileMap(player, true);
+
+      if (player.onGround) {
+        if (!player.introDone) {
+          player.introDone = true;
+          AudioEngine.sfxStomp();
+          addParticles(player.x + player.w / 2, player.y + player.h, '#38bdf8', 16);
+          triggerDialogue('level_enter', 'success');
+        }
+        if (game.stateTimer > 68) {
+          setScreenState('PLAYING');
+        }
+      }
+    }
+
+    function updatePlaying() {
+      const diff = DIFFICULTIES[game.difficultyIdx];
+
+      if (game.shakeTimer > 0) game.shakeTimer--;
+      if (game.speechBubble) {
+        game.speechBubble.timer--;
+        if (game.speechBubble.timer <= 0) game.speechBubble = null;
+      }
+      if (game.topDialogue) {
+        game.topDialogue.timer--;
+        if (game.topDialogue.timer <= 0) game.topDialogue = null;
+      }
+
+      // Süre sayacı — Ölü değilken akar; süre bittiğinde oyun doğrudan biter!
+      if (!player.dead) {
+        game.timeAccum++;
+        if (game.timeAccum >= 60) {
+          game.timeAccum = 0;
+          game.timeLeft--;
+          if (game.timeLeft <= 0) {
+            game.timeLeft = 0;
+            triggerGameOver('SÜRE BİTTİ! ZAMANINDA YETİŞEMEDİN!');
+            return;
+          }
+        }
+      }
+
+      for (const mp of game.movingPlatforms) {
+        mp.x += mp.vx;
+        if (mp.x < mp.minX) { mp.x = mp.minX; mp.vx = Math.abs(mp.vx); }
+        else if (mp.x > mp.maxX) { mp.x = mp.maxX; mp.vx = -Math.abs(mp.vx); }
+      }
+
+      if (player.dead) return;
+
+      if (player.platformRef) {
+        player.x += player.platformRef.vx;
+      }
+
+      if (player.speedBoostTimer > 0) {
+        player.speedBoostTimer--;
+        if (game.frameCount % 4 === 0) {
+          addParticles(player.x + player.w / 2, player.y + player.h - 12, '#4ade80', 1);
+        }
+      }
+      const maxSpd = PLAYER_MAX_SPEED * (player.speedBoostTimer > 0 ? 1.28 : 1.0);
+
+      if (keys.left) {
+        player.vx -= PLAYER_ACCEL;
+        player.facing = -1;
+      } else if (keys.right) {
+        player.vx += PLAYER_ACCEL;
+        player.facing = 1;
+      } else {
+        player.vx *= player.onGround ? PLAYER_FRICTION : PLAYER_AIR_RESIST;
+        if (Math.abs(player.vx) < 0.15) player.vx = 0;
+      }
+      player.vx = Math.max(-maxSpd, Math.min(maxSpd, player.vx));
+
+      if (player.onGround) player.coyoteTimer = COYOTE_FRAMES;
+      else if (player.coyoteTimer > 0) player.coyoteTimer--;
+
+      if (keys.jumpJustPressed) {
+        player.jumpBuffer = JUMP_BUFFER_FRAMES;
+        keys.jumpJustPressed = false;
+      } else if (player.jumpBuffer > 0) {
+        player.jumpBuffer--;
+      }
+
+      if (player.jumpBuffer > 0 && player.coyoteTimer > 0) {
+        player.vy = JUMP_FORCE;
+        player.onGround = false;
+        player.coyoteTimer = 0;
+        player.jumpBuffer = 0;
+        player.platformRef = null;
+        AudioEngine.sfxJump();
+        addParticles(player.x + player.w / 2, player.y + player.h, '#7dd3fc', 8);
+      }
+
+      if (!keys.jump && player.vy < -8.0) {
+        player.vy *= JUMP_CUT_MULT;
+      }
+
+      player.vy = Math.min(MAX_FALL, player.vy + GRAVITY);
+
+      const prevBottom = player.y + player.h;
+      moveEntityWithTileMap(player, true);
+
+      player.platformRef = null;
+      for (const mp of game.movingPlatforms) {
+        if (
+          player.vy >= 0 &&
+          player.x + player.w > mp.x + 6 &&
+          player.x < mp.x + mp.w - 6 &&
+          prevBottom <= mp.y + 16 &&
+          player.y + player.h >= mp.y
+        ) {
+          player.y = mp.y - player.h;
+          player.vy = 0;
+          player.onGround = true;
+          player.platformRef = mp;
+        }
+      }
+
+      // Checkpoint aktivasyon kontrolü (süre yenilenmeden kayıt noktası alınır)
+      for (const cp of game.checkpoints) {
+        if (!cp.activated && aabb(player, cp)) {
+          cp.activated = true;
+          game.activeCheckpoint = { x: cp.spawnX, y: cp.spawnY };
+          AudioEngine.sfxCheckpoint();
+          addParticles(cp.x + cp.w / 2, cp.y + 24, '#4ade80', 18);
+          addPopup(cp.x + 12, cp.y - 16, '✓ CHECKPOINT!', '#4ade80');
+        }
+      }
+
+      const centerCol = Math.floor((player.x + player.w / 2) / TILE);
+      const footRow = Math.floor((player.y + player.h - 6) / TILE);
+      if (getTileAt(footRow, centerCol) === 4) {
+        damagePlayer(diff.enemyDmg);
+      }
+
+      if (player.y > game.map.length * TILE + 48) {
+        loseLife('ÇUKURA DÜŞTÜN!');
+        return;
+      }
+
+      if (player.invulnTimer > 0) player.invulnTimer--;
+      player.animTimer++;
+
+      updateEnemies(diff);
+
+      for (let i = game.projectiles.length - 1; i >= 0; i--) {
+        const p = game.projectiles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+        if (aabb(player, p)) {
+          damagePlayer(diff.enemyDmg);
+          game.projectiles.splice(i, 1);
+          continue;
+        }
+        if (p.life <= 0) game.projectiles.splice(i, 1);
+      }
+
+      // Toplanabilir İtemler
+      for (const it of game.items) {
+        if (it.collected) continue;
+        if (aabb(player, it)) {
+          it.collected = true;
+          const mult = diff.scoreMult;
+
+          if (it.type === 'soda') {
+            const heal = Math.round(25 * diff.healMult);
+            const pts = Math.round(50 * mult);
+            player.hp = Math.min(MAX_HP, player.hp + heal);
+            game.score += pts;
+            AudioEngine.sfxHeal();
+            triggerDialogue('stomp_keske', 'success');
+            addPopup(it.x, it.y - 16, `+${heal} HP (330ml SODA)`, '#55ff77');
+            addParticles(it.x + 20, it.y + 24, '#ef4444', 14);
+          } else if (it.type === 'durum') {
+            const heal = Math.round(45 * diff.healMult);
+            const pts = Math.round(100 * mult);
+            player.hp = Math.min(MAX_HP, player.hp + heal);
+            game.score += pts;
+            AudioEngine.sfxHeal();
+            triggerDialogue('stomp_keske', 'success');
+            addPopup(it.x, it.y - 16, `+${heal} HP ÇİĞ KÖFTE!`, '#4ade80');
+            addParticles(it.x + 24, it.y + 24, '#22c55e', 18);
+          } else if (it.type === 'latte') {
+            const heal = Math.round(30 * diff.healMult);
+            const pts = Math.round(120 * mult);
+            player.hp = Math.min(MAX_HP, player.hp + heal);
+            player.speedBoostTimer = 300; // 5 saniye kafein hızı
+            game.score += pts;
+            AudioEngine.sfxHeal();
+            triggerDialogue('stomp_keske', 'success');
+            addPopup(it.x, it.y - 16, `+${heal} HP & LATTE HIZI!`, '#34d399');
+            addParticles(it.x + 24, it.y + 24, '#10b981', 18);
+          } else if (it.type === 'burger') {
+            const heal = Math.round(60 * diff.healMult);
+            const pts = Math.round(150 * mult);
+            player.hp = Math.min(MAX_HP, player.hp + heal);
+            game.score += pts;
+            AudioEngine.sfxHeal();
+            triggerDialogue('bastirarak', 'success');
+            addPopup(it.x, it.y - 16, `+${heal} HP TAÇ BURGER!`, '#fbbf24');
+            addParticles(it.x + 26, it.y + 24, '#f59e0b', 20);
+          } else if (it.type === 'smartwatch') {
+            const pts = Math.round(250 * mult);
+            game.timeLeft += 12;
+            game.score += pts;
+            AudioEngine.sfxHeal();
+            triggerDialogue('bastirarak', 'success');
+            addPopup(it.x, it.y - 16, `+12sn SÜRE! +${pts}`, '#38bdf8');
+            addParticles(it.x + 24, it.y + 24, '#38bdf8', 20);
+          } else if (it.type === 'headphones') {
+            const pts = Math.round(250 * mult);
+            player.hasShield = true;
+            game.score += pts;
+            AudioEngine.sfxHeal();
+            triggerDialogue('bastirarak', 'success');
+            addPopup(it.x, it.y - 16, `ANC KALKAN! +${pts}`, '#e0f2fe');
+            addParticles(it.x + 24, it.y + 24, '#ffffff', 20);
+          } else if (it.type === 'coin') {
+            const pts = Math.round(15 * mult);
+            game.score += pts;
+            AudioEngine.sfxCoin();
+            addPopup(it.x, it.y - 12, `+${pts}`, '#fde047');
+            addParticles(it.x + 16, it.y + 16, '#fde047', 10);
+          }
+
+          if (game.score > game.highScore) {
+            game.highScore = game.score;
+            saveHighScore(game.highScore);
+          }
+        }
+      }
+
+      // Bölüm sonu hedefi: Seviye 1-4 -> Kardeşi Yusuf | Seviye 5 Final -> iPear 18 Pro
+      if (game.goal && !game.goal.reached && aabb(player, game.goal)) {
+        game.goal.reached = true;
+        game.levelClearBonus = Math.round(game.timeLeft * 10 * diff.scoreMult);
+        const clearBase = Math.round(500 * diff.scoreMult);
+        game.score += clearBase + game.levelClearBonus;
+        if (game.score > game.highScore) {
+          game.highScore = game.score;
+          saveHighScore(game.highScore);
+        }
+
+        AudioEngine.sfxLevelClear();
+        addParticles(game.goal.x + game.goal.w / 2, game.goal.y + game.goal.h / 2, '#fde047', 32);
+
+        if (game.goal.kind === 'ipear18') {
+          AudioEngine.stopMusic();
+          triggerDialogue('final_win', 'success');
+          setScreenState('VICTORY');
+        } else {
+          const winKey = (game.levelIdx % 2 === 0) ? 'level_win_1' : 'level_win_2';
+          triggerDialogue(winKey, 'success');
+          setScreenState('LEVEL_CLEAR');
+        }
+      }
+
+      const mapPixelW = game.map[0].length * TILE;
+      const mapPixelH = game.map.length * TILE;
+      const targetCamX = player.x - W * 0.35;
+      const targetCamY = player.y - H * 0.55;
+      game.camX += (targetCamX - game.camX) * 0.14;
+      game.camY += (targetCamY - game.camY) * 0.14;
+      game.camX = Math.max(0, Math.min(mapPixelW - W, game.camX));
+      game.camY = Math.max(0, Math.min(mapPixelH - H, game.camY));
+    }
+
+    function updateEnemies(diff) {
+      for (const en of game.enemies) {
+        if (!en.alive) continue;
+        en.timer++;
+        if (en.hurtTimer > 0) en.hurtTimer--;
+
+        const distToPlayer = player.x - en.x;
+        const absDist = Math.abs(distToPlayer);
+
+        if (en.type === 'normal') {
+          if (absDist < 380) en.dir = distToPlayer > 0 ? 1 : -1;
+          en.vx = en.dir * 2.2 * diff.speedMult;
+        } else if (en.type === 'fast') {
+          if (absDist < 520) {
+            en.dir = distToPlayer > 0 ? 1 : -1;
+            en.vx = en.dir * 4.4 * diff.speedMult;
+          } else {
+            en.vx = en.dir * 2.5 * diff.speedMult;
+          }
+        } else if (en.type === 'jumping') {
+          if (absDist < 480) en.dir = distToPlayer > 0 ? 1 : -1;
+          en.vx = en.dir * 2.6 * diff.speedMult;
+          if (en.onGround && en.timer % 65 === 0) {
+            en.vy = -20.5;
+          }
+        } else if (en.type === 'fold') {
+          en.folded = (Math.floor(en.timer / 75) % 2) === 1;
+          en.w = en.folded ? 44 : 68;
+          if (absDist < 480) en.dir = distToPlayer > 0 ? 1 : -1;
+          en.vx = en.dir * (en.folded ? 3.8 : 2.1) * diff.speedMult;
+        } else if (en.type === 'boss') {
+          if (absDist < 720) {
+            en.dir = distToPlayer > 0 ? 1 : -1;
+            en.vx = en.dir * 3.2 * diff.speedMult;
+            if (en.onGround && en.timer % 85 === 0) {
+              en.vy = -22.0;
+            }
+            if (en.timer % 95 === 0) {
+              AudioEngine.sfxBossShoot();
+              game.projectiles.push({
+                x: en.dir > 0 ? en.x + en.w : en.x - 24,
+                y: en.y + 52,
+                w: 26,
+                h: 14,
+                vx: en.dir * 9.0 * diff.speedMult,
+                vy: 0,
+                life: 115
+              });
+            }
+          } else {
+            en.vx = 0;
+          }
+        }
+
+        en.vy = Math.min(MAX_FALL, en.vy + GRAVITY);
+
+        const aheadX = en.dir > 0 ? en.x + en.w + 8 : en.x - 8;
+        const aheadCol = Math.floor(aheadX / TILE);
+        const belowRow = Math.floor((en.y + en.h + 8) / TILE);
+        if (en.onGround && getTileAt(belowRow, aheadCol) === 0) {
+          en.dir *= -1;
+          en.vx = -en.vx;
+        }
+
+        const prevX = en.x;
+        moveEntityWithTileMap(en, true);
+        if (Math.abs(en.x - prevX) < 0.05 && Math.abs(en.vx) > 0) {
+          en.dir *= -1;
+        }
+
+        if (aabb(player, en)) {
+          const stompThreshold = en.y + en.h * 0.48;
+          if (player.vy > 0 && (player.y + player.h - player.vy) <= stompThreshold) {
+            player.vy = -21.5;
+            en.hp -= diff.playerDmg;
+            en.hurtTimer = 20;
+            game.shakeTimer = 10;
+            AudioEngine.sfxStomp();
+            addParticles(en.x + en.w / 2, en.y + 12, '#38bdf8', 16);
+
+            const isTough = (en.type === 'boss' || en.type === 'fold');
+            triggerDialogue(isTough ? 'bastirarak' : 'stomp_keske', 'success');
+
+            if (en.hp <= 0) {
+              en.alive = false;
+              const basePts = en.type === 'boss' ? 350 : (en.type === 'fold' ? 160 : 100);
+              const pts = Math.round(basePts * diff.scoreMult);
+              game.score += pts;
+              addPopup(en.x, en.y - 20, `-${diff.playerDmg} | +${pts} EZDİN!`, '#4ade80');
+              addParticles(en.x + en.w / 2, en.y + en.h / 2, '#00a8ff', 22);
+              if (game.score > game.highScore) {
+                game.highScore = game.score;
+                saveHighScore(game.highScore);
+              }
+            } else {
+              addPopup(en.x, en.y - 20, `-${diff.playerDmg} DMG!`, '#fde047');
+            }
+          } else {
+            damagePlayer(diff.enemyDmg);
+          }
+        }
+      }
+    }
+
+    function advanceNextLevel() {
+      if (game.levelIdx + 1 < LEVELS.length) {
+        loadLevel(game.levelIdx + 1, true);
+      } else {
+        setScreenState('VICTORY');
+      }
+    }
+
+    // ============================================================
+    // 11. 4K RETINA ÇİZİM MOTORU, CHECKPOINT BAYRAKLARI VE YORUM KUTUSU
+    // ============================================================
+    function drawText(text, x, y, color = '#ffffff', size = 20, align = 'left', shadow = true) {
+      ctx.font = `700 ${size}px "Pixelify Sans", "Courier New", system-ui, sans-serif`;
+      ctx.textAlign = align;
+      ctx.textBaseline = 'top';
+      if (shadow) {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
+        ctx.fillText(text, x + 2, y + 2);
+      }
+      ctx.fillStyle = color;
+      ctx.fillText(text, x, y);
+    }
+
+    function drawRoundedRect(x, y, w, h, r, fill, stroke, lineWidth = 3) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      if (stroke) {
+        ctx.lineWidth = lineWidth;
+        ctx.strokeStyle = stroke;
+        ctx.stroke();
+      }
+    }
+
+    function drawParallaxBackground(lvl) {
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, lvl.skyTop);
+      grad.addColorStop(1, lvl.skyBot);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      const offset0 = Math.floor(game.camX * 0.15);
+      for (let i = -1; i < 9; i++) {
+        const lx = i * 220 - (offset0 % 220);
+        const cone = ctx.createLinearGradient(lx + 40, 0, lx + 40, 360);
+        cone.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
+        cone.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
+        ctx.fillStyle = cone;
+        ctx.beginPath();
+        ctx.moveTo(lx + 20, 0);
+        ctx.lineTo(lx + 60, 0);
+        ctx.lineTo(lx + 130, 360);
+        ctx.lineTo(lx - 50, 360);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      const offset1 = Math.floor(game.camX * 0.28);
+      const icon1 = SPRITE_IMAGES[lvl.bgIcon1];
+      const icon2 = SPRITE_IMAGES[lvl.bgIcon2];
+      for (let i = -1; i < 7; i++) {
+        const bx = i * 360 - (offset1 % 360);
+        drawRoundedRect(bx + 36, 95, 240, 415, 14, 'rgba(255, 255, 255, 0.06)', 'rgba(255, 255, 255, 0.14)', 2);
+        const bgImg = (i % 2 === 0) ? icon1 : icon2;
+        if (bgImg) {
+          ctx.save();
+          ctx.globalAlpha = 0.22;
+          ctx.drawImage(bgImg, bx + 98, 150, 116, 150);
+          ctx.restore();
+        }
+      }
+
+      const offset2 = Math.floor(game.camX * 0.55);
+      for (let i = -1; i < 9; i++) {
+        const mx = i * 280 - (offset2 % 280);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+        ctx.fillRect(mx + 80, 140, 56, 520);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
+        ctx.fillRect(mx + 88, 140, 12, 520);
+      }
+    }
+
+    function drawTileMap(lvl) {
+      const startCol = Math.max(0, Math.floor(game.camX / TILE));
+      const endCol = Math.min(game.map[0].length - 1, Math.ceil((game.camX + W) / TILE));
+
+      for (let r = 0; r < game.map.length; r++) {
+        for (let c = startCol; c <= endCol; c++) {
+          const t = game.map[r][c];
+          if (t === 0) continue;
+          const sx = Math.round(c * TILE - game.camX);
+          const sy = Math.round(r * TILE - game.camY);
+
+          if (t === 1) {
+            ctx.fillStyle = lvl.floorBody;
+            ctx.fillRect(sx, sy, TILE, TILE);
+            ctx.fillStyle = lvl.floorTop;
+            ctx.fillRect(sx, sy, TILE, 12);
+            ctx.strokeStyle = 'rgba(0,0,0,0.28)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(sx + 1, sy + 1, TILE - 2, TILE - 2);
+          } else if (t === 3) {
+            drawRoundedRect(sx + 2, sy, TILE - 4, 24, 6, lvl.platBody, lvl.platTop, 3);
+            ctx.fillStyle = 'rgba(255,255,255,0.45)';
+            ctx.fillRect(sx + 10, sy + 4, TILE - 20, 4);
+          } else if (t === 4) {
+            const spark = (game.frameCount % 10 < 5) ? '#00ffff' : '#ff3838';
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(sx, sy + 44, TILE, 20);
+            for (let k = 0; k < 4; k++) {
+              ctx.fillStyle = spark;
+              ctx.fillRect(sx + k * 15 + 6, sy + 22, 6, 24);
+            }
+          }
+        }
+      }
+
+      for (const mp of game.movingPlatforms) {
+        const mx = Math.round(mp.x - game.camX);
+        const my = Math.round(mp.y - game.camY);
+        drawRoundedRect(mx, my, mp.w, mp.h, 8, '#1e3a8a', '#38bdf8', 3);
+        ctx.fillStyle = '#00ffff';
+        ctx.fillRect(mx + 16, my + 12, mp.w - 32, 5);
+      }
+    }
+
+    function drawCheckpoints() {
+      for (const cp of game.checkpoints) {
+        const cx = Math.round(cp.x - game.camX);
+        const cy = Math.round(cp.y - game.camY);
+        if (cx < -120 || cx > W + 120) continue;
+
+        const active = cp.activated;
+        const wave = Math.sin(game.frameCount * 0.12) * 3;
+
+        // Aktifse yeşil ışık halesi
+        if (active) {
+          ctx.save();
+          const glow = ctx.createRadialGradient(cx + 20, cy + 32, 8, cx + 20, cy + 32, 54);
+          glow.addColorStop(0, 'rgba(74, 222, 128, 0.45)');
+          glow.addColorStop(1, 'rgba(74, 222, 128, 0.0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(cx - 34, cy - 22, 108, 108);
+          ctx.restore();
+        }
+
+        // Taban platformu ve direk
+        drawRoundedRect(cx + 4, cy + 74, 32, 10, 4, '#334155', active ? '#4ade80' : '#94a3b8', 2);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(cx + 17, cy + 6, 6, 70);
+        ctx.fillStyle = active ? '#4ade80' : '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(cx + 20, cy + 6, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Bayrak
+        ctx.fillStyle = active ? '#16a34a' : '#b45309';
+        ctx.beginPath();
+        ctx.moveTo(cx + 23, cy + 12);
+        ctx.lineTo(cx + 68, cy + 20 + wave);
+        ctx.lineTo(cx + 23, cy + 40);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = active ? '#86efac' : '#fde047';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Üst etiket
+        drawRoundedRect(cx - 18, cy - 26, 78, 22, 6, active ? 'rgba(6,40,24,0.92)' : 'rgba(30,22,12,0.88)', active ? '#4ade80' : '#fbbf24', 2);
+        drawText(active ? '✓ KAYIT' : 'CP', cx + 21, cy - 22, active ? '#86efac' : '#fde047', 13, 'center');
+      }
+    }
+
+    function drawPlayer() {
+      if (player.invulnTimer > 0 && Math.floor(player.invulnTimer / 3) % 2 === 1) {
+        return;
+      }
+      const cx = player.x + player.w / 2 - game.camX;
+      const cy = player.y + player.h - game.camY;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      let rot = 0;
+      let scaleX = player.facing < 0 ? -1 : 1;
+      let scaleY = 1;
+      let bobY = 0;
+
+      if (!player.onGround) {
+        scaleY = player.vy < 0 ? 1.07 : 0.95;
+        scaleX *= player.vy < 0 ? 0.95 : 1.05;
+        rot = (player.facing * player.vy) * 0.008;
+      } else if (Math.abs(player.vx) > 0.6) {
+        bobY = -Math.abs(Math.sin(game.frameCount * 0.32)) * 8;
+        rot = Math.sin(game.frameCount * 0.32) * 0.09 * player.facing;
+      } else {
+        scaleY = 1 + Math.sin(game.frameCount * 0.08) * 0.025;
+      }
+
+      ctx.translate(0, bobY);
+      ctx.rotate(rot);
+      ctx.scale(scaleX, scaleY);
+
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+      ctx.beginPath();
+      ctx.ellipse(0, -2, 26, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (player.hasShield) {
+        ctx.save();
+        ctx.strokeStyle = (game.frameCount % 16 < 8) ? '#38bdf8' : '#e0f2fe';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.ellipse(0, -54, 46, 62, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      const drawW = 54;
+      const drawH = 112;
+      if (SPRITE_IMAGES.mustafa) {
+        ctx.drawImage(SPRITE_IMAGES.mustafa, -drawW / 2, -drawH, drawW, drawH);
+      } else {
+        ctx.fillStyle = '#f5bfa0';
+        ctx.fillRect(-24, -96, 48, 96);
+      }
+
+      if (player.invulnTimer > 42 && player.invulnTimer <= 60) {
+        ctx.globalCompositeOperation = 'source-atop';
+        ctx.fillStyle = 'rgba(255, 40, 40, 0.55)';
+        ctx.fillRect(-drawW / 2, -drawH, drawW, drawH);
+      }
+
+      ctx.restore();
+
+      if (settings.voiceMode === 'audio' && game.speechBubble && game.speechBubble.timer > 0) {
+        drawCharacterSpeechBubble(cx, cy - 120, game.speechBubble);
+      }
+    }
+
+    function drawCharacterSpeechBubble(px, py, bubble) {
+      ctx.save();
+      ctx.font = '700 17px "Pixelify Sans", system-ui, sans-serif';
+      const padX = 16;
+      const textW = ctx.measureText(bubble.text).width;
+      const bw = Math.max(150, textW + padX * 2);
+      const bh = 40;
+
+      let bx = px - bw / 2;
+      bx = Math.max(16, Math.min(W - bw - 16, bx));
+      const by = Math.max(76, py - bh);
+
+      const isHurt = bubble.type === 'hurt';
+      const bg = isHurt ? 'rgba(35, 8, 14, 0.94)' : 'rgba(8, 32, 24, 0.94)';
+      const border = isHurt ? '#ff4757' : '#2ed573';
+
+      drawRoundedRect(bx, by, bw, bh, 12, bg, border, 3);
+
+      const tailX = Math.max(bx + 18, Math.min(bx + bw - 18, px));
+      ctx.fillStyle = border;
+      ctx.beginPath();
+      ctx.moveTo(tailX - 8, by + bh);
+      ctx.lineTo(tailX + 8, by + bh);
+      ctx.lineTo(tailX, by + bh + 11);
+      ctx.closePath();
+      ctx.fill();
+
+      drawText(bubble.text, bx + bw / 2, by + 9, isHurt ? '#ffffff' : '#86efac', 17, 'center', true);
+      ctx.restore();
+    }
+
+    function drawTopCommentBox() {
+      if (settings.voiceMode !== 'dialogue') return;
+      if (!game.topDialogue || game.topDialogue.timer <= 0) return;
+
+      const d = game.topDialogue;
+      const isHurt = d.mood === 'hurt';
+      const bw = 740;
+      const bh = 68;
+      const bx = (W - bw) / 2;
+      const by = 74;
+
+      const bg = isHurt ? 'rgba(42, 10, 18, 0.95)' : 'rgba(8, 28, 38, 0.95)';
+      const border = isHurt ? '#ff4757' : '#fde047';
+
+      drawRoundedRect(bx, by, bw, bh, 14, bg, border, 3);
+
+      drawRoundedRect(bx + 12, by + 9, 48, 50, 8, 'rgba(15, 23, 42, 0.95)', border, 2);
+      if (SPRITE_IMAGES.mustafa) {
+        ctx.drawImage(SPRITE_IMAGES.mustafa, bx + 20, by + 11, 32, 46);
+      }
+
+      drawText(isHurt ? 'MUSTAFA (SİNİRLENDİ!)' : 'MUSTAFA', bx + 74, by + 10, border, 15, 'left', true);
+      drawText(`"${d.text}"`, bx + 74, by + 32, '#ffffff', 20, 'left', true);
+    }
+
+    function drawEnemy(en) {
+      const cx = en.x + en.w / 2 - game.camX;
+      const cy = en.y + en.h - game.camY;
+      if (cx < -160 || cx > W + 160) return;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      const flip = en.dir > 0 ? -1 : 1;
+      let foldScaleX = 1;
+      if (en.type === 'fold') {
+        foldScaleX = 0.58 + 0.42 * Math.abs(Math.cos(en.timer * 0.045));
+      }
+      const bounce = en.onGround ? Math.sin(en.timer * 0.25) * 4 : 0;
+
+      ctx.translate(0, bounce);
+      ctx.scale(flip * foldScaleX, 1);
+
+      const drawW = en.type === 'boss' ? 124 : (en.type === 'fold' ? 84 : 78);
+      const drawH = en.type === 'boss' ? 152 : 94;
+
+      let sprite = SPRITE_IMAGES.droidbot;
+      if (en.type === 'fold') sprite = SPRITE_IMAGES.zfuld;
+      else if (en.type === 'fast' || en.type === 'boss') sprite = SPRITE_IMAGES.zamzun;
+
+      if (sprite) {
+        ctx.drawImage(sprite, -drawW / 2, -drawH, drawW, drawH);
+      } else {
+        ctx.fillStyle = '#0066cc';
+        ctx.fillRect(-drawW / 2, -drawH, drawW, drawH);
+      }
+
+      if (en.hurtTimer > 0 && en.hurtTimer % 4 < 2) {
+        ctx.globalCompositeOperation = 'source-atop';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.fillRect(-drawW / 2, -drawH, drawW, drawH);
+      }
+
+      ctx.restore();
+
+      if (en.type === 'boss' || en.maxHp > DIFFICULTIES[game.difficultyIdx].playerDmg || en.hp < en.maxHp) {
+        const barW = en.type === 'boss' ? 126 : 68;
+        const bx = cx - barW / 2;
+        const by = cy - drawH - 22;
+        drawRoundedRect(bx, by, barW, 12, 4, 'rgba(0,0,0,0.85)', '#ffffff', 1.5);
+        const fillW = Math.max(0, Math.round((en.hp / en.maxHp) * (barW - 4)));
+        ctx.fillStyle = en.type === 'boss' ? '#ff2222' : '#c084fc';
+        ctx.fillRect(bx + 2, by + 2, fillW, 8);
+        if (en.type === 'boss') {
+          drawText(en.name, cx, by - 20, '#fda4af', 14, 'center');
+        }
+      }
+    }
+
+    function drawGoal() {
+      if (!game.goal) return;
+      const g = game.goal;
+      const gx = Math.round(g.x - game.camX);
+      const gy = Math.round(g.y - game.camY);
+      if (gx < -180 || gx > W + 180) return;
+
+      if (g.kind === 'yusuf') {
+        const bob = Math.sin(game.frameCount * 0.08) * 3;
+        ctx.save();
+        const glow = ctx.createRadialGradient(gx + 34, gy + 58, 12, gx + 34, gy + 58, 86);
+        glow.addColorStop(0, 'rgba(74, 222, 128, 0.45)');
+        glow.addColorStop(1, 'rgba(74, 222, 128, 0.0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(gx - 54, gy - 30, 176, 176);
+
+        ctx.translate(gx + g.w / 2, gy + g.h + bob);
+        ctx.scale(-1, 1);
+        if (SPRITE_IMAGES.yusuf) {
+          ctx.drawImage(SPRITE_IMAGES.yusuf, -32, -114, 64, 114);
+        }
+        ctx.restore();
+
+        drawRoundedRect(gx - 42, gy - 44, 152, 30, 8, 'rgba(6, 30, 22, 0.92)', '#4ade80', 2);
+        drawText('KARDEŞİ YUSUF', gx + 34, gy - 37, '#86efac', 15, 'center');
+      } else {
+        const floatY = Math.sin(game.frameCount * 0.07) * 10;
+        ctx.save();
+        const glow = ctx.createRadialGradient(gx + 42, gy + 56 + floatY, 12, gx + 42, gy + 56 + floatY, 92);
+        glow.addColorStop(0, 'rgba(253, 224, 71, 0.58)');
+        glow.addColorStop(0.55, 'rgba(244, 63, 94, 0.28)');
+        glow.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(gx - 50, gy - 40, 190, 200);
+
+        if (SPRITE_IMAGES.ipear18) {
+          ctx.drawImage(SPRITE_IMAGES.ipear18, gx - 8, gy + floatY - 6, 102, 118);
+        }
+        ctx.restore();
+
+        drawRoundedRect(gx - 30, gy - 42 + floatY, 146, 30, 8, 'rgba(30, 10, 25, 0.92)', '#fde047', 2);
+        drawText('iPEAR 18 PRO', gx + 43, gy - 35 + floatY, '#fde047', 16, 'center');
+
+        if (SPRITE_IMAGES.yusuf) {
+          ctx.save();
+          ctx.translate(gx + 132, (10 * TILE - game.camY));
+          ctx.scale(-1, 1);
+          ctx.drawImage(SPRITE_IMAGES.yusuf, -30, -110, 60, 110);
+          ctx.restore();
+        }
+      }
+    }
+
+    function drawHUD() {
+      const diff = DIFFICULTIES[game.difficultyIdx];
+      drawRoundedRect(12, 10, W - 24, 54, 12, 'rgba(8, 14, 30, 0.88)', 'rgba(56, 189, 248, 0.45)', 2);
+
+      drawText('HP', 26, 25, '#ff6b81', 20);
+      drawRoundedRect(64, 22, 178, 26, 8, '#1e293b', '#475569', 2);
+      const hpW = Math.round((player.hp / MAX_HP) * 170);
+      const hpColor = player.hp > 50 ? '#2ed573' : (player.hp > 25 ? '#ffa502' : '#ff4757');
+      if (hpW > 0) drawRoundedRect(68, 26, hpW, 18, 5, hpColor, null);
+      drawText(`${player.hp}/100`, 153, 27, '#ffffff', 15, 'center');
+
+      let hearts = '';
+      for (let i = 0; i < game.lives; i++) hearts += '❤️';
+      drawText(`CAN:${hearts}`, 256, 25, '#ff6b81', 18);
+
+      let statusX = 394;
+      if (player.hasShield) {
+        drawRoundedRect(statusX, 19, 64, 32, 8, 'rgba(56,189,248,0.22)', '#38bdf8', 2);
+        drawText('ANC', statusX + 32, 26, '#e0f2fe', 14, 'center');
+        statusX += 70;
+      }
+      if (player.speedBoostTimer > 0) {
+        drawRoundedRect(statusX, 19, 72, 32, 8, 'rgba(74,222,128,0.22)', '#4ade80', 2);
+        drawText('⚡HIZ', statusX + 36, 26, '#86efac', 14, 'center');
+      }
+
+      drawText(`${diff.name} | S:${game.levelIdx + 1}/5`, 650, 25, '#38bdf8', 18, 'center');
+
+      const timeColor = game.timeLeft <= 20 ? '#ff4757' : '#fde047';
+      drawText(`⏰ ${game.timeLeft}s`, 855, 25, timeColor, 21, 'center');
+
+      const modeBadge = settings.muted ? '🔇' : (settings.voiceMode === 'dialogue' ? '💬' : '🔊');
+      drawText(`${modeBadge} M`, 970, 25, '#94a3b8', 18, 'center');
+      drawText(`SKOR: ${game.score}`, W - 28, 25, '#ffffff', 21, 'right');
+    }
+
+    function drawWorld() {
+      const lvl = LEVELS[game.levelIdx];
+
+      ctx.save();
+      if (game.shakeTimer > 0) {
+        const dx = (Math.random() - 0.5) * 10;
+        const dy = (Math.random() - 0.5) * 10;
+        ctx.translate(dx, dy);
+      }
+
+      drawParallaxBackground(lvl);
+      drawTileMap(lvl);
+      drawCheckpoints();
+
+      for (const it of game.items) {
+        if (it.collected) continue;
+        const bob = Math.sin(game.frameCount * 0.08 + it.bobOffset) * 7;
+        const ix = Math.round(it.x - game.camX);
+        const iy = Math.round(it.y + bob - game.camY);
+        if (ix < -90 || ix > W + 90) continue;
+
+        const spr = SPRITE_IMAGES[it.type];
+        if (spr) {
+          ctx.drawImage(spr, ix - 6, iy - 8, it.w + 12, it.h + 12);
+        } else {
+          drawRoundedRect(ix, iy, 34, 34, 17, '#f59e0b', '#fef08a', 3);
+          drawText('₺', ix + 17, iy + 6, '#ffffff', 18, 'center');
+        }
+      }
+
+      drawGoal();
+
+      for (const en of game.enemies) {
+        if (!en.alive) continue;
+        drawEnemy(en);
+      }
+
+      for (const p of game.projectiles) {
+        const px = Math.round(p.x - game.camX);
+        const py = Math.round(p.y - game.camY);
+        drawRoundedRect(px, py, p.w, p.h, 6, '#00ffff', '#ffffff', 2);
+      }
+
+      drawPlayer();
+
+      for (let i = game.particles.length - 1; i >= 0; i--) {
+        const pt = game.particles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.35;
+        pt.life--;
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(pt.x - game.camX, pt.y - game.camY, pt.size, pt.size);
+        if (pt.life <= 0) game.particles.splice(i, 1);
+      }
+
+      for (let i = game.popups.length - 1; i >= 0; i--) {
+        const pop = game.popups[i];
+        pop.y -= 1.4;
+        pop.life--;
+        drawText(pop.text, pop.x - game.camX, pop.y - game.camY, pop.color, 18, 'center');
+        if (pop.life <= 0) game.popups.splice(i, 1);
+      }
+
+      ctx.restore();
+      drawHUD();
+      drawTopCommentBox();
+
+      if (game.state === 'INTRO') {
+        drawRoundedRect(210, 160, 860, 114, 16, 'rgba(6, 12, 28, 0.90)', '#fde047', 3);
+        drawText(lvl.name, W / 2, 178, '#fde047', 30, 'center');
+        drawText(lvl.subtitle, W / 2, 224, '#ffffff', 20, 'center');
+      }
+    }
+
+    function drawTransitionModal(title, sub1, sub2, quoteText, btnText, titleColor = '#fde047', showBrothers = false) {
+      drawRoundedRect(190, 120, 900, 470, 24, 'rgba(6, 10, 24, 0.94)', '#00d2ff', 4);
+      drawText(title, W / 2, 148, titleColor, 46, 'center');
+      drawText(sub1, W / 2, 222, '#ffffff', 23, 'center');
+      drawText(sub2, W / 2, 266, '#4ade80', 23, 'center');
+
+      if (showBrothers) {
+        if (SPRITE_IMAGES.mustafa) ctx.drawImage(SPRITE_IMAGES.mustafa, 245, 290, 74, 154);
+        if (SPRITE_IMAGES.yusuf)   ctx.drawImage(SPRITE_IMAGES.yusuf,   960, 290, 80, 154);
+      }
+
+      if (quoteText) {
+        drawRoundedRect(345, 336, 590, 84, 14, 'rgba(20, 30, 52, 0.95)', '#fde047', 2);
+        drawText(quoteText, W / 2, 365, '#fde047', 20, 'center');
+      }
+
+      const pulse = Math.floor(game.frameCount / 22) % 2 === 0;
+      drawRoundedRect(360, 488, 560, 62, 14, pulse ? '#0284c7' : '#0369a1', '#fde047', 3);
+      drawText(btnText, W / 2, 506, '#ffffff', 23, 'center');
+    }
+
+    function drawPauseOverlay() {
+      drawRoundedRect(290, 155, 700, 395, 24, 'rgba(6, 10, 24, 0.94)', '#38bdf8', 4);
+      drawText('OYUN DURAKLATILDI', W / 2, 190, '#38bdf8', 42, 'center');
+      drawText(`SEVİYE ${game.levelIdx + 1}/5  •  SKOR: ${game.score}`, W / 2, 260, '#ffffff', 22, 'center');
+      drawText(`ZORLUK: ${DIFFICULTIES[game.difficultyIdx].name}  •  KALAN SÜRE: ${game.timeLeft}s`, W / 2, 302, '#fde047', 20, 'center');
+
+      const isDlg = settings.voiceMode === 'dialogue';
+      drawRoundedRect(410, 378, 460, 54, 12, isDlg ? 'rgba(250,204,21,0.2)' : 'rgba(30,41,59,0.9)', isDlg ? '#fde047' : '#64748b', 2);
+      drawText(isDlg ? '💬 Diyalog Modu: AÇIK (Tıkla Değiştir)' : '🔊 Sesli Replikler: AÇIK (Tıkla Değiştir)', W / 2, 394, '#ffffff', 18, 'center');
+
+      drawRoundedRect(410, 455, 220, 56, 12, '#16a34a', '#86efac', 2);
+      drawText('▶ DEVAM (P / ENTER)', 520, 472, '#ffffff', 18, 'center');
+
+      drawRoundedRect(650, 455, 220, 56, 12, '#991b1b', '#fca5a5', 2);
+      drawText('🏠 ANA MENÜ', 760, 472, '#ffffff', 18, 'center');
+    }
+
+    // ============================================================
+    // 12. ANA OYUN DÖNGÜSÜ (60 FPS FIXED TIMESTEP)
+    // ============================================================
+    let lastTime = performance.now();
+    let accumulator = 0;
+    const STEP_MS = 1000 / 60;
+
+    function updateGameStep() {
+      game.frameCount++;
+      if (game.state === 'INTRO') {
+        updateIntro();
+      } else if (game.state === 'PLAYING') {
+        updatePlaying();
+      } else if (game.state === 'LEVEL_CLEAR' || game.state === 'GAME_OVER' || game.state === 'VICTORY') {
+        game.stateTimer++;
+      }
+    }
+
+    function renderGame() {
+      ctx.clearRect(0, 0, W, H);
+      const lvl = LEVELS[game.levelIdx];
+      const activeLine = game.topDialogue ? game.topDialogue.text : '';
+
+      if (game.state === 'TITLE') {
+        ctx.fillStyle = '#060913';
+        ctx.fillRect(0, 0, W, H);
+      } else if (game.state === 'INTRO' || game.state === 'PLAYING') {
+        drawWorld();
+      } else if (game.state === 'PAUSED') {
+        drawWorld();
+        drawPauseOverlay();
+      } else if (game.state === 'LEVEL_CLEAR') {
+        drawWorld();
+        drawTransitionModal(
+          `SEVİYE ${game.levelIdx + 1} TAMAMLANDI!`,
+          `Kardeşi Yusuf'a Ulaştın!  •  Süre Bonusu: +${game.levelClearBonus}`,
+          `TOPLAM SKOR: ${game.score}`,
+          `Yusuf: "${lvl.yusufQuote}"`,
+          'SONRAKİ SEVİYE İÇİN ENTER\'A BAS',
+          '#4ade80',
+          true
+        );
+      } else if (game.state === 'GAME_OVER') {
+        drawWorld();
+        drawTransitionModal(
+          'GAME OVER',
+          game.gameOverReason || 'ZAMZUN VE DROID-BOT ORDUSU SENİ YAKALADI!',
+          `SKOR: ${game.score}   •   EN YÜKSEK SKOR: ${game.highScore}`,
+          `Mustafa: "${activeLine || VOICE_CLIPS.gameover.text}"`,
+          'ANA EKRANA DÖNMEK İÇİN ENTER\'A BAS',
+          '#ff4757',
+          false
+        );
+      } else if (game.state === 'VICTORY') {
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, '#071426');
+        grad.addColorStop(1, '#1a1236');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        if (SPRITE_IMAGES.mustafa) ctx.drawImage(SPRITE_IMAGES.mustafa, 340, 62, 118, 250);
+        if (SPRITE_IMAGES.ipear18) ctx.drawImage(SPRITE_IMAGES.ipear18, 545, 78, 190, 215);
+        if (SPRITE_IMAGES.yusuf)   ctx.drawImage(SPRITE_IMAGES.yusuf,   810, 62, 126, 250);
+
+        drawText('TEBRİKLER MUSTAFA!', W / 2, 336, '#fde047', 44, 'center');
+        drawText('TÜM BÖLÜMLERİ GEÇİP iPEAR 18 PRO\'YA ULAŞTIN!', W / 2, 396, '#ffffff', 24, 'center');
+
+        drawRoundedRect(260, 444, 760, 64, 14, 'rgba(15, 23, 42, 0.92)', '#4ade80', 3);
+        drawText(`Mustafa: "${activeLine || VOICE_CLIPS.final_win.text}"`, W / 2, 464, '#86efac', 21, 'center');
+
+        drawText(`FİNAL SKORU: ${game.score}   •   REKOR: ${game.highScore}`, W / 2, 526, '#fde047', 26, 'center');
+
+        const pulse = Math.floor(game.frameCount / 22) % 2 === 0;
+        drawRoundedRect(360, 578, 560, 58, 14, pulse ? '#0284c7' : '#0369a1', '#fde047', 3);
+        drawText('ANA EKRANA DÖNMEK İÇİN ENTER\'A BAS', W / 2, 595, '#ffffff', 22, 'center');
+      }
+    }
+
+    function gameLoop(now) {
+      const delta = Math.min(100, now - lastTime);
+      lastTime = now;
+      accumulator += delta;
+
+      while (accumulator >= STEP_MS) {
+        updateGameStep();
+        accumulator -= STEP_MS;
+      }
+
+      renderGame();
+      requestAnimationFrame(gameLoop);
+    }
+
+    syncHomeUI();
+    requestAnimationFrame(gameLoop);
+  </script>
+</body>
+</html>
