@@ -1,4 +1,4 @@
-# Super Apple Quest — Mustafa'nın iPear 18 Pro Macerası
+# Super Apple Quest v2.8.4 — Mustafa'nın iPear 18 Pro Macerası
 
 **Super Apple Quest**, tamamen tarayıcı üzerinde çalışan (HTML5 Canvas + Vanilla JavaScript + Web Audio API), 16-bit piksel sanat estetiğine sahip yatay kaydırmalı (side-scroller) bir **Arcade Platform** oyunudur.
 
@@ -23,12 +23,23 @@ Oyunda başlangıçta iki farklı zorluk modu bulunur:
 | Özellik | `Give me Story` (Hikâye & Keşif) | `Give me Pear Man` (Yüksek Ödül) |
 | :--- | :--- | :--- |
 | **Amaç** | Mekanikleri ve ileri bölümleri rahatça görmek | Yüksek skor ve gerçek arcade meydan okuması |
-| **Düşman Hasarı** | 12 HP | 28 HP |
+| **Düşman Hasarı** | 12 HP | 34 HP |
 | **Mustafa Vuruş Hasarı** | 75 DMG | 100 DMG |
 | **Düşman Sağlığı (Normal / Z-Fuld / Boss)** | 75 / 150 / 225–300 HP | 100 / 200 / 400–500 HP |
-| **Adaptif Bölüm Süreleri** | 135 / 130 / 125 / 120 / 130 sn | 85 / 80 / 80 / 75 / 85 sn |
+| **Adaptif Bölüm Süreleri** | 135 / 130 / 145 / 150 / 165 sn | 45 / 42 / 49 / 53 / 58 sn |
+| **Kademeli Parkur Uzunlukları (Bölüm 1–5)** | 90 / 90 / 105 / 115 / 125 karo | 90 / 90 / 105 / 115 / 125 karo |
+| **PearJeton Kombo Çarpan Limiti** | Maks `2.0x` (10 Jeton) | Maks `2.5x` (15 Jeton) |
 | **Checkpoint Sayısı (Bölüm 1–5)** | 1 / 1 / 1 / 1 / 0 (Finalde yok) | 1 / 1 / 2 / 2 / 0 (Finalde yok) |
 | **Etraftaki Ödül Sayısı & Skor Çarpanı** | Temel ödüller (`1.0x`) | Ekstra Pear ödülleri + bonuslar (`1.75x`) |
+
+### Bölüm Başı İlerlemeli Hatırlatma Kartları (Briefing)
+* Her bölüm başlamadan önce süre donuk durumdayken açılan kompakt hatırlatma kartı, yalnızca **o bölümde yeni eklenen** eşya, düşman, tuzak veya checkpoint kurallarını gösterir (önceki bölümler tekrar edilmez).
+
+### Yüksek Puan Sistemi & PearJeton Kombo Çarpanı
+* **Altın PearJeton (`coin.png`):** Zıplama yayları boyunca dizili her jeton puan verir ve canlı kombo çarpanını **`+0.1x`** artırır (`Give me Story`: maks **`2.0x`**, `Give me Pear Man`: maks **`2.5x`**). Hasar alınca çarpan `1.0x`'e sıfırlanır (ANC Kalkanı komboyu korur).
+* **Düşman Avı:** Normal/Hızlı/Zıplayan `+100`, Katlanan Z-Fuld `+160`, Boss `+350` puan.
+* **Hız & Kalan Süre Bonusu:** Bölüm bitirme `+500` puanına ek olarak **`Kalan Saniye × 10`** ve aktif kombo bitiş bonusu eklenir.
+* **Zorluk Çarpanı:** `Give me Pear Man` modunda tüm bu puanlar **`1.75x`** ile çarpılır.
 
 ### Checkpoint ve Kesintisiz Süre (Persistent Timer) Kuralı
 * **Checkpoint Bayrakları:** Bölümlerdeki ışıklı bayrak direklerinden geçildiğinde checkpoint aktifleşir ve oyuncu can kaybettiğinde (boşluğa düştüğünde veya HP sıfırlandığında) başa dönmek yerine son aktif checkpoint noktasından yeniden doğar.
@@ -47,13 +58,14 @@ Oyunda başlangıçta iki farklı zorluk modu bulunur:
 
 ## 3. Görsel Dil, Renkler, Tipografi ve Varlık Kaynakları
 
-* **Görsel Tarz:** Tüm karakterler, düşmanlar ve toplanabilir eşyalar **16-bit HD piksel sanat (pixel-art)** tarzında yapay zekâ araçlarıyla sıfırdan üretilmiş, ardından arka planları şeffaf RGBA `.png` formatına dönüştürülmüştür (`assets/sprites/`).
-* **Özgünlük ve %100 Parodi Yaklaşımı:** İnternetten indirilmiş stok fotoğraf, gerçek kişi yüzü veya tescilli marka/logo kullanılmamıştır. Tüm eşya, mekân ve düşman adları görsellerle birebir uyumlu parodi tasarımlardır (*Soda 330 mL Classic*, *Gimsan Market*, *Starbeans Kahve*, *Burger Boss*, *Pear Watch*, *PearPods Pro*, *iPear 18 Pro*, *Droid-Bot*, *Zamzun* ve *Z-Fuld*).
+* **Görsel Tarz & Karakter Animasyonları:** Tüm karakterler, düşmanlar ve toplanabilir eşyalar **16-bit HD piksel sanat (pixel-art)** tarzında üretilip şeffaf RGBA `.png` formatına dönüştürülmüştür (`assets/sprites/`). Mustafa karakteri için 5 ayrı 6 karelik sprite şeridi (`mustafa_idle.png`, `mustafa_run.png`, `mustafa_jump.png`, `mustafa_punch.png`, `mustafa_damage.png`) ile bekleme, koşma, zıplama/düşme/iniş, yumruk-tekme kombosu ve hasar/nakavt animasyonları kare kare oynatılır.
+* **Özgünlük, Parodi Uyarısı ve %100 Parodi Yaklaşımı:** İnternetten indirilmiş stok fotoğraf, gerçek kişi yüzü veya tescilli marka/logo kullanılmamıştır. Oyun tamamen kurgusal ve mizahi bir parodi projesidir; anasayfa altında açık parodi yasal uyarısı yer alır. Tüm eşya, mekân ve düşman adları görsellerle birebir uyumlu parodi tasarımlardır (*Soda 330 mL Classic*, *Gimsan Market*, *Starbeans Kahve*, *Burger Boss*, *Pear Watch*, *PearPods Pro*, *iPear 18 Pro*, *Droid-Bot*, *Zamzun* ve *Z-Fuld*).
 * **Renk Paletleri:** 5 bölümün her biri farklı atmosfer paletine sahiptir (Gimsan Lacivert/Gümüş, Starbeans Zümrüt Yeşili/Ahşap, Burger Boss Bordo/Kehribar, Pear Ekosistem Gece Mavisi/Cam, Final Neon Bordo/Altın).
 * **Yazı Tipi (Açık Lisans):** Arayüz ve oyun içi HUD metinlerinde Türkçe karakter destekli **[Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans)** (Google Fonts — **SIL Open Font License 1.1**) kullanılmıştır; çevrimdışı durumlar için `Courier New` / `system-ui` yedeği mevcuttur.
-* **Ses Kaynakları:**
-  * `assets/sounds/` klasöründeki sesli replikler proje sahibi tarafından özgün olarak hazırlanıp kesilmiştir.
-  * Zıplama, düşman ezme, checkpoint, kalkan engelleme, diyalog efekti, seviye tamamlama, Game Over ve arka plan 8-bit chiptune müziği harici dosya olmadan **Web Audio API** ile gerçek zamanlı sentezlenir.
+* **Ses ve Müzik Kaynakları:**
+  * `assets/sounds/bgm_menu.m4a` (Anasayfa ve Duraklatma müziği) ve `assets/sounds/bgm_game.m4a` (Oyun içi arka plan müziği) tüm tarayıcılarla uyumlu 48 kHz AAC formatındadır; müzikler **orijinal `1.0x` temposunu korur**, yalnızca Mustafa konuşurken otomatik kısılır (ducking).
+  * Anasayfadaki 4 kanallı ses mikseri ile **Genel**, **Müzik**, **Karakter Sesi** ve **Oyun Efektleri** bağımsız olarak ayarlanabilir.
+  * `assets/sounds/` klasöründeki sesli replikler proje sahibi tarafından özgün olarak hazırlanmıştır: bölüm sonlarında yalnızca `level_win_olmasi_gereken.mp4`, düşman ezme ve tekli/aralıklı eşya alımlarında dönüşümlü `stomp_keske.m4a` & `stomp_eezaaten.mp4`, yalnızca üst üste 3+ eşya toplandığında ise `bastirarak_soyluyorum.m4a` çalar; oyun içi efektler **Web Audio API** ile sentezlenir.
 
 ---
 
@@ -71,6 +83,8 @@ Proje harici bir oyun motoru veya sunucu bağımlılığı olmadan saf web stand
   * Kişisel e-posta adresi paylaşılmaz; skor bildirimi **GitHub Issue** bağlantısı üzerinden yapılır.
   * Depodaki sistem ve geçici dosyaları (`.DS_Store` vb.) hariç tutmak için `.gitignore` eklenmiştir.
 * **Kalıcı Veri (`localStorage`):** En yüksek skor, seçili zorluk, genel ses düzeyi ve diyalog/ses modu `saq_*` anahtarlarıyla tarayıcıda saklanır.
+* **Akıllı Ses Önceliği ve Kuyruk Sistemi:** Sesli replikler öncelik ve süre kilidine sahiptir; yeni bir eşya alındığında mevcut konuşma yarım kesilmez. Üst üste eşya toplandığında Web Audio efektleri çakışmadan sırayla ve artan kombo tonuyla çalar.
+* **Tam Ekran Modu (Masaüstü & Mobil):** `F` kısayolu, anasayfa/duraklatma menüsü ve oyun içi sağ üst buton ile Fullscreen API (iOS Safari için tam görünüm yedeği ve `100dvh` + `safe-area-inset` uyumu) desteklenir.
 * **Mobil Uyumluluk:** Dokunmatik cihazlarda ve dar ekranlarda otomatik açılan şeffaf sol/sağ/zıpla/duraklat kontrolleri ve dokunmatik geçiş butonları mevcuttur.
 
 ---
@@ -80,8 +94,9 @@ Proje harici bir oyun motoru veya sunucu bağımlılığı olmadan saf web stand
 ### Kontroller
 * **Hareket:** `A / D` veya `Sol / Sağ Ok`
 * **Zıplama:** `Space`, `W` veya `Yukarı Ok` *(basılı tutarak daha yükseğe zıplanır)*
+* **Yumruk / Tekme Kombo:** `X`, `J` veya `Shift` *(mobilde `🥊` butonu)*
 * **Seviye Geçişi / Devam:** `Enter`
-* **Duraklat:** `P` | **Ses Aç/Kapat:** `M`
+* **Duraklat:** `P` | **Ses Aç/Kapat:** `M` | **Tam Ekran:** `F`
 * **Mobil:** Ekrandaki dokunmatik yön ve zıplama butonları
 
 ### Kurulum, Yayınlama ve Skor Tablosu Güncelleme
